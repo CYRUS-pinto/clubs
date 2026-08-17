@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>St Aloysius Clubs Portal - Directory</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;family=Geist+Mono:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-error": "#690005",
+                      "surface-container-high": "#2a2a2a",
+                      "inverse-surface": "#e5e2e1",
+                      "error-container": "#93000a",
+                      "tertiary-container": "#d8dadc",
+                      "primary-container": "#00f0ff",
+                      "on-surface-variant": "#b9cacb",
+                      "on-surface": "#e5e2e1",
+                      "on-tertiary-fixed-variant": "#444749",
+                      "surface-variant": "#353534",
+                      "surface": "#131313",
+                      "secondary-container": "#571bc1",
+                      "on-tertiary": "#2d3133",
+                      "on-error-container": "#ffdad6",
+                      "primary-fixed-dim": "#00dbe9",
+                      "on-primary-container": "#006970",
+                      "tertiary": "#f4f6f8",
+                      "on-secondary-fixed-variant": "#5516be",
+                      "tertiary-fixed-dim": "#c4c7c9",
+                      "inverse-on-surface": "#313030",
+                      "error": "#ffb4ab",
+                      "secondary": "#d0bcff",
+                      "surface-tint": "#00dbe9",
+                      "surface-bright": "#3a3939",
+                      "secondary-fixed": "#e9ddff",
+                      "on-primary": "#00363a",
+                      "surface-container-lowest": "#0e0e0e",
+                      "surface-container-highest": "#353534",
+                      "outline-variant": "#3b494b",
+                      "on-primary-fixed-variant": "#004f54",
+                      "surface-dim": "#131313",
+                      "surface-container-low": "#1c1b1b",
+                      "background": "#131313",
+                      "primary-fixed": "#7df4ff",
+                      "surface-container": "#201f1f",
+                      "secondary-fixed-dim": "#d0bcff",
+                      "inverse-primary": "#006970",
+                      "outline": "#849495",
+                      "on-primary-fixed": "#002022",
+                      "on-secondary": "#3c0091",
+                      "on-secondary-fixed": "#23005c",
+                      "tertiary-fixed": "#e0e3e5",
+                      "on-tertiary-fixed": "#191c1e",
+                      "on-background": "#e5e2e1",
+                      "on-secondary-container": "#c4abff",
+                      "primary": "#dbfcff",
+                      "on-tertiary-container": "#5c5f61"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "margin-desktop": "32px",
+                      "margin-mobile": "16px",
+                      "unit": "4px",
+                      "max-width": "1440px",
+                      "gutter": "16px"
+              },
+              "fontFamily": {
+                      "code-snippet": [
+                              "Geist Mono"
+                      ],
+                      "meta-mono": [
+                              "Geist Mono"
+                      ],
+                      "body-sm": [
+                              "Geist Sans"
+                      ],
+                      "body-lg": [
+                              "Geist Sans"
+                      ],
+                      "body-md": [
+                              "Geist Sans"
+                      ],
+                      "display-lg": [
+                              "Geist Sans"
+                      ],
+                      "headline-md": [
+                              "Geist Sans"
+                      ],
+                      "headline-sm": [
+                              "Geist Sans"
+                      ]
+              },
+              "fontSize": {
+                      "code-snippet": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "meta-mono": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "body-sm": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "56px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-md": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-sm": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        body {
+            background-color: #0A0A0A;
+            background-image: repeating-linear-gradient(45deg, transparent, transparent 2px, rgba(255, 255, 255, 0.02) 2px, rgba(255, 255, 255, 0.02) 4px);
+        }
+        
+        /* Glassmorphism & Prism Effects */
+        .glass-panel {
+            background-color: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-top: 1px solid rgba(255,255,255,0.15);
+        }
+
+        .glass-panel:hover {
+            backdrop-filter: blur(40px);
+            -webkit-backdrop-filter: blur(40px);
+            border: 1px solid transparent;
+            background-image: linear-gradient(rgba(15, 23, 42, 0.8), rgba(15, 23, 42, 0.8)), linear-gradient(to right, #00f0ff, #571bc1);
+            background-origin: border-box;
+            background-clip: padding-box, border-box;
+            box-shadow: 0 0 8px rgba(0, 240, 255, 0.3);
+        }
+
+        /* Data Flow Animation */
+        .data-flow-container {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .data-flow-line {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            height: 1px;
+            width: 100%;
+            background: linear-gradient(90deg, transparent, #00f0ff, transparent);
+            animation: dataFlow 3s infinite linear;
+        }
+
+        @keyframes dataFlow {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        /* Grid Setup */
+        .tech-grid {
+            display: grid;
+            gap: 16px;
+            grid-template-columns: repeat(4, 1fr);
+        }
+        @media (min-width: 768px) {
+            .tech-grid {
+                grid-template-columns: repeat(8, 1fr);
+            }
+        }
+        @media (min-width: 1280px) {
+            .tech-grid {
+                grid-template-columns: repeat(12, 1fr);
+            }
+        }
+        
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0A0A0A; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #3b494b; 
+            border-radius: 0px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00f0ff; 
+        }
+    </style>
+</head>
+<body class="text-on-surface antialiased font-body-md overflow-x-hidden">
+<!-- Mobile Top App Bar -->
+<header class="md:hidden flex justify-between items-center px-margin-mobile h-16 w-full fixed top-0 z-50 bg-surface/60 backdrop-blur-xl border-b border-white/10">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary-container" style="font-variation-settings: 'FILL' 1;">widgets</span>
+<h1 class="font-headline-sm text-headline-sm-mobile tracking-tighter text-primary-container font-extrabold uppercase">Mission Control</h1>
+</div>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary-container transition-colors">settings_ethernet</span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary-container transition-colors">language</span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary-container transition-colors">schedule</span>
+</div>
+</header>
+<!-- SideNav (Desktop) -->
+<nav class="fixed left-0 top-0 h-full w-64 z-40 hidden md:flex flex-col pt-20 pb-8 bg-surface-container-lowest/80 backdrop-blur-2xl border-r border-white/10">
+<div class="px-6 mb-8">
+<h2 class="font-headline-sm text-headline-sm text-primary-container font-extrabold tracking-tighter mb-1">ENGINEERING PORTAL</h2>
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-primary-container animate-pulse"></div>
+<p class="font-meta-mono text-meta-mono text-on-surface-variant">SYSTEM ACTIVE // UTC-4</p>
+</div>
+</div>
+<div class="flex-1 px-4 space-y-2">
+<!-- Directory (Active) -->
+<div class="flex items-center gap-3 px-4 py-3 rounded-DEFAULT text-primary-container bg-primary-container/10 border-l-2 border-primary-container cursor-pointer transition-all duration-200 ease-in-out">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">folder_shared</span>
+<span class="font-body-md text-body-md font-bold">Directory</span>
+</div>
+<!-- Events -->
+<div class="flex items-center gap-3 px-4 py-3 rounded-DEFAULT text-on-surface-variant hover:text-on-surface hover:bg-white/5 transition-all duration-200 ease-in-out cursor-pointer">
+<span class="material-symbols-outlined">event_note</span>
+<span class="font-body-md text-body-md">Events</span>
+</div>
+<!-- Archive -->
+<div class="flex items-center gap-3 px-4 py-3 rounded-DEFAULT text-on-surface-variant hover:text-on-surface hover:bg-white/5 transition-all duration-200 ease-in-out cursor-pointer">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-body-md text-body-md">Archive</span>
+</div>
+<!-- Analytics -->
+<div class="flex items-center gap-3 px-4 py-3 rounded-DEFAULT text-on-surface-variant hover:text-on-surface hover:bg-white/5 transition-all duration-200 ease-in-out cursor-pointer">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-body-md text-body-md">Analytics</span>
+</div>
+</div>
+<div class="px-4 mt-auto border-t border-white/10 pt-4 space-y-2">
+<div class="flex items-center gap-3 px-4 py-2 rounded-DEFAULT text-on-surface-variant hover:text-on-surface hover:bg-white/5 transition-all duration-200 ease-in-out cursor-pointer">
+<span class="material-symbols-outlined">terminal</span>
+<span class="font-body-md text-body-md">Diagnostics</span>
+</div>
+<div class="flex items-center gap-3 px-4 py-2 rounded-DEFAULT text-on-surface-variant hover:text-on-surface hover:bg-white/5 transition-all duration-200 ease-in-out cursor-pointer">
+<span class="material-symbols-outlined">developer_board</span>
+<span class="font-body-md text-body-md">Terminal</span>
+</div>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="pt-20 md:pt-8 pb-24 md:pl-64 min-h-screen">
+<div class="px-margin-mobile md:px-margin-desktop max-w-[1440px] mx-auto w-full">
+<!-- Hero Section -->
+<section class="mb-12 relative rounded-xl overflow-hidden glass-panel h-80 flex items-end p-8 data-flow-container border-t-0">
+<div class="absolute inset-0 z-0">
+<img class="w-full h-full object-cover opacity-30 mix-blend-screen" data-alt="A highly detailed cinematic render of a futuristic digital frontier space, featuring abstract glowing geometry, intricate data streams resembling carbon fiber weaves, and deep space aesthetics. The lighting is dominated by deep midnight navy shadows and piercing electric cyan neon highlights, creating a stark, high-tech mood. The composition is expansive and atmospheric, typical of advanced sci-fi interfaces." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDHUPSK318JIW0H_gFuf6Gtf4EhDU7DZ1yWts6EPFPUbvGMmbh4JX8BtrSNWM5dfbrTF6VA0DQR_ICgNaPQ7S3If3xwEM-LBOxtXFg9r50W0wceWFPJPdgKhdJkoBxxT_krqaPnob32RK6b1XiJzn2FFsuOAgczdn-Ka4p1huLNezUkV2brDXXpYq91YYs-CSPNFGvIO0WYHmHMtEiIqYroNiBJFzfTRFNXw3LPKxencSu4OsWePgq8AA"/>
+<div class="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-transparent to-transparent"></div>
+</div>
+<div class="relative z-10 w-full flex justify-between items-end">
+<div>
+<div class="flex items-center gap-2 mb-3">
+<span class="px-2 py-1 bg-primary-container/10 text-primary-container font-meta-mono text-meta-mono rounded-sm border border-primary-container/20">SYSTEM.INIT</span>
+<span class="font-meta-mono text-meta-mono text-on-surface-variant tracking-widest">&gt;&gt; CONNECTED</span>
+</div>
+<h2 class="font-display-lg text-display-lg text-white font-extrabold tracking-tighter mb-2">Explore the Digital Frontier</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">Access cutting-edge engineering collectives and operational databanks across the St Aloysius network.</p>
+</div>
+<div class="hidden lg:flex flex-col items-end gap-2 text-right">
+<div class="font-code-snippet text-code-snippet text-on-surface-variant opacity-60">UPTIME: 99.998%</div>
+<div class="font-code-snippet text-code-snippet text-primary-container">BANDWIDTH: OPTIMAL</div>
+</div>
+</div>
+<div class="data-flow-line"></div>
+</section>
+<!-- Telemetry & Search Bar -->
+<section class="mb-8 flex flex-col lg:flex-row gap-4 items-center justify-between">
+<div class="relative w-full lg:w-1/3 group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant group-focus-within:text-primary-container transition-colors">search</span>
+<input class="w-full bg-surface-container-high border border-white/20 rounded-DEFAULT py-2 pl-10 pr-4 text-white font-code-snippet focus:outline-none focus:border-transparent focus:ring-1 focus:ring-primary-container transition-all group-focus-within:bg-[#0F172A] placeholder-on-surface-variant/50" placeholder="QUERY DATABANK..." type="text"/>
+</div>
+<div class="flex items-center gap-6 w-full lg:w-auto overflow-x-auto pb-2 lg:pb-0 scrollbar-hide">
+<div class="flex flex-col">
+<span class="font-meta-mono text-meta-mono text-on-surface-variant uppercase">Active Nodes</span>
+<span class="font-code-snippet text-code-snippet text-white">42</span>
+</div>
+<div class="w-px h-8 bg-white/10"></div>
+<div class="flex flex-col">
+<span class="font-meta-mono text-meta-mono text-on-surface-variant uppercase">Network Load</span>
+<div class="flex items-center gap-2 mt-1">
+<div class="w-16 h-1 bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-primary-container w-[65%]"></div>
+</div>
+<span class="font-code-snippet text-[10px] text-primary-container">65%</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Bento Grid - Clubs -->
+<section class="tech-grid">
+<!-- Aerospace Soc Card (Featured) -->
+<article class="col-span-4 md:col-span-8 lg:col-span-8 glass-panel rounded-lg p-6 relative flex flex-col h-full overflow-hidden group cursor-pointer data-flow-container">
+<div class="absolute inset-0 z-0">
+<img class="w-full h-full object-cover opacity-20 mix-blend-luminosity group-hover:opacity-40 transition-opacity duration-500" data-alt="Abstract rendering of futuristic aerospace engineering schematics, wireframes of spacecraft components rendered in glowing cyan lines over a deep space black background. The image has a subtle scanline effect to simulate a high-tech tactical display terminal." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCPA56gjpqVdRLYvPnGD5i2YkmVatYwu86F1cZPkPqs-duJY9el7E-Qy95UtzTC0mp2YCJxeAujnTOh9xqGrXx8vqV0SCLhNCJF0sFMElKETt1Fgdy_zj0jMfX2BxwW5ZjtKe-2gXsP_YzfErXaCqxG1K4j19ScUnwf16QhwGct4yxmB5BADnH7y0bffJ7NH8dflwsrFnDxzH-KQPfjHnHkVlVPPP1lnml3irSEO13lYK4PGKUWVnRmXg"/>
+</div>
+<div class="relative z-10 flex flex-col h-full">
+<div class="flex justify-between items-start mb-6">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-DEFAULT bg-[#0F172A] border border-primary-container/30 flex items-center justify-center text-primary-container shadow-[0_0_12px_rgba(0,240,255,0.2)]">
+<span class="material-symbols-outlined">rocket_launch</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-white font-bold">Aerospace Soc</h3>
+<p class="font-meta-mono text-meta-mono text-primary-container">DIR // AER-01</p>
+</div>
+</div>
+<span class="px-2 py-1 bg-primary-container/10 text-primary-container font-meta-mono text-[10px] rounded-sm border border-primary-container/20">ACTIVE</span>
+</div>
+<div class="mt-auto">
+<p class="font-body-md text-body-md text-on-surface-variant mb-4 max-w-xl">Orbital mechanics, propulsion systems design, and telemetry analysis. Current mission: LEO CubeSat deployment simulation.</p>
+<div class="flex gap-2">
+<span class="px-2 py-1 bg-surface-variant/50 text-tertiary-fixed-dim font-meta-mono text-[10px] rounded-sm border border-white/5">PROPULSION</span>
+<span class="px-2 py-1 bg-surface-variant/50 text-tertiary-fixed-dim font-meta-mono text-[10px] rounded-sm border border-white/5">TELEMETRY</span>
+</div>
+</div>
+</div>
+<div class="data-flow-line" style="animation-duration: 4s;"></div>
+</article>
+<!-- Hardware Eng Card -->
+<article class="col-span-4 md:col-span-4 lg:col-span-4 glass-panel rounded-lg p-6 relative flex flex-col h-full group cursor-pointer">
+<div class="flex justify-between items-start mb-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-DEFAULT bg-surface-container-high border border-white/10 flex items-center justify-center text-on-surface-variant group-hover:text-secondary-container group-hover:border-secondary-container/50 transition-colors">
+<span class="material-symbols-outlined text-sm">memory</span>
+</div>
+<div>
+<h3 class="font-body-lg text-body-lg text-white font-bold">Hardware Eng</h3>
+<p class="font-meta-mono text-meta-mono text-on-surface-variant/60">DIR // HRD-88</p>
+</div>
+</div>
+</div>
+<div class="mt-auto">
+<div class="w-full h-px bg-white/10 mb-4"></div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-4">Microcontroller architecture and embedded systems prototyping.</p>
+<button class="w-full py-2 bg-transparent border border-white/20 text-white font-code-snippet text-sm hover:bg-primary-container/10 hover:border-primary-container/50 hover:text-primary-container transition-all flex justify-center items-center gap-2">
+                             INITIALIZE <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</article>
+<!-- Digital Media Card -->
+<article class="col-span-4 md:col-span-4 lg:col-span-4 glass-panel rounded-lg p-6 relative flex flex-col h-full group cursor-pointer">
+<div class="flex justify-between items-start mb-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-DEFAULT bg-surface-container-high border border-white/10 flex items-center justify-center text-on-surface-variant group-hover:text-secondary-fixed group-hover:border-secondary-fixed/50 transition-colors">
+<span class="material-symbols-outlined text-sm">perm_media</span>
+</div>
+<div>
+<h3 class="font-body-lg text-body-lg text-white font-bold">Digital Media</h3>
+<p class="font-meta-mono text-meta-mono text-on-surface-variant/60">DIR // DGM-42</p>
+</div>
+</div>
+</div>
+<div class="mt-auto">
+<div class="w-full h-px bg-white/10 mb-4"></div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-4">VFX pipeline development, generative art, and synthetic media.</p>
+<button class="w-full py-2 bg-transparent border border-white/20 text-white font-code-snippet text-sm hover:bg-primary-container/10 hover:border-primary-container/50 hover:text-primary-container transition-all flex justify-center items-center gap-2">
+                            INITIALIZE <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</article>
+</section>
+</div>
+</main>
+<!-- Footer -->
+<footer class="fixed bottom-0 w-full z-50 bg-surface-container-low/90 backdrop-blur-md border-t border-cyan-500/20 shadow-[0_-4px_12px_rgba(0,240,255,0.1)] md:pl-64 flex justify-between items-center px-4 py-2">
+<div class="font-code-snippet text-code-snippet text-primary font-bold uppercase tracking-widest text-[10px] md:text-sm">
+            SYSTEM STATUS: NOMINAL // ST ALOYSIUS ENG // v2.4.0
+        </div>
+<div class="hidden md:flex gap-6">
+<a class="font-code-snippet text-code-snippet text-on-surface-variant/60 uppercase tracking-widest text-xs hover:text-primary-container transition-opacity" href="#">LOGS_VIEW</a>
+<a class="font-code-snippet text-code-snippet text-on-surface-variant/60 uppercase tracking-widest text-xs hover:text-primary-container transition-opacity" href="#">PORT_STATUS</a>
+<a class="font-code-snippet text-code-snippet text-on-surface-variant/60 uppercase tracking-widest text-xs hover:text-primary-container transition-opacity" href="#">ENCRYPTION_LAYER</a>
+</div>
+</footer>
+</body></html>

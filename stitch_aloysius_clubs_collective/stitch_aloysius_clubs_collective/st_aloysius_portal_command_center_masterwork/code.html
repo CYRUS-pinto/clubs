@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>St Aloysius Clubs Portal - Mission Control v2.4</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-container": "#d8e3fa",
+                    "midnight-surface": "#081425",
+                    "on-primary": "#2b3400",
+                    "tertiary-fixed": "#d8e3fa",
+                    "outline": "#8f9378",
+                    "surface-container": "#1e2020",
+                    "inverse-primary": "#556500",
+                    "primary-fixed": "#cdf200",
+                    "surface-tint": "#b4d400",
+                    "on-secondary-fixed": "#101c2d",
+                    "coordinate-line": "rgba(217, 255, 0, 0.05)",
+                    "tertiary": "#ffffff",
+                    "on-error-container": "#ffdad6",
+                    "on-secondary": "#263143",
+                    "primary-fixed-dim": "#b4d400",
+                    "on-tertiary-fixed-variant": "#3c475a",
+                    "on-error": "#690005",
+                    "on-tertiary-fixed": "#111c2d",
+                    "surface-container-lowest": "#0c0f0f",
+                    "on-primary-fixed": "#181e00",
+                    "background": "#121414",
+                    "primary": "#ffffff",
+                    "on-secondary-fixed-variant": "#3c475a",
+                    "secondary": "#bbc7de",
+                    "status-critical": "#FF3B3B",
+                    "on-primary-container": "#5a6b00",
+                    "on-surface-variant": "#c5c9ac",
+                    "surface-container-highest": "#333535",
+                    "surface-bright": "#37393a",
+                    "error-container": "#93000a",
+                    "tertiary-fixed-dim": "#bcc7de",
+                    "surface-variant": "#333535",
+                    "surface-container-low": "#1a1c1c",
+                    "surface": "#121414",
+                    "panel-border": "#1F2A3C",
+                    "surface-container-high": "#282a2b",
+                    "on-primary-fixed-variant": "#3f4c00",
+                    "on-tertiary": "#263142",
+                    "on-secondary-container": "#adb9d0",
+                    "inverse-surface": "#e2e2e2",
+                    "secondary-fixed": "#d7e3fb",
+                    "on-surface": "#e2e2e2",
+                    "on-tertiary-container": "#5a6579",
+                    "outline-variant": "#454932",
+                    "surface-dim": "#121414",
+                    "cyber-lime": "#D9FF00",
+                    "secondary-fixed-dim": "#bbc7de",
+                    "primary-container": "#cdf200",
+                    "on-background": "#e2e2e2",
+                    "status-nominal": "#D9FF00",
+                    "secondary-container": "#3e495d",
+                    "inverse-on-surface": "#2f3131",
+                    "error": "#ffb4ab"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-mobile": "16px",
+                    "margin-desktop": "32px",
+                    "sidebar-width": "240px",
+                    "unit": "4px",
+                    "gutter": "16px",
+                    "panel-gap": "1px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Geist", "sans-serif"],
+                    "headline-lg": ["Geist", "sans-serif"],
+                    "headline-lg-mobile": ["Geist", "sans-serif"],
+                    "display-lg": ["Geist", "sans-serif"],
+                    "body-lg": ["JetBrains Mono", "monospace"],
+                    "label-sm": ["JetBrains Mono", "monospace"],
+                    "code-snippet": ["JetBrains Mono", "monospace"],
+                    "body-md": ["JetBrains Mono", "monospace"]
+            },
+            "fontSize": {
+                    "headline-md": ["20px", {"lineHeight": "1.4", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "label-sm": ["11px", {"lineHeight": "1.2", "letterSpacing": "0.08em", "fontWeight": "500"}],
+                    "code-snippet": ["13px", {"lineHeight": "1.4", "fontWeight": "400"}],
+                    "body-md": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: theme('colors.surface-container-lowest');
+            color: theme('colors.on-surface');
+            background-image: 
+                linear-gradient(theme('colors.coordinate-line') 1px, transparent 1px),
+                linear-gradient(90deg, theme('colors.coordinate-line') 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        
+        .pulse-dot {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 0.5; }
+            50% { opacity: 1; }
+            100% { opacity: 0.5; }
+        }
+
+        .marquee-container {
+            overflow: hidden;
+            white-space: nowrap;
+        }
+
+        .marquee-content {
+            display: inline-block;
+            animation: marquee 20s linear infinite;
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+
+        .scanline {
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(to right, transparent, theme('colors.cyber-lime'), transparent);
+            position: absolute;
+            top: 0;
+            left: 0;
+            opacity: 0.3;
+            animation: scan 4s linear infinite;
+            pointer-events: none;
+            z-index: 50;
+        }
+
+        @keyframes scan {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(100vh); }
+        }
+
+        .crosshair-bg {
+            background-image: 
+                linear-gradient(theme('colors.cyber-lime') 1px, transparent 1px),
+                linear-gradient(90deg, theme('colors.cyber-lime') 1px, transparent 1px);
+            background-size: 100px 100px;
+            background-position: center;
+            opacity: 0.05;
+        }
+        
+        .card-corner {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            border-color: theme('colors.cyber-lime');
+        }
+        .card-corner-tl { top: 0; left: 0; border-top-width: 2px; border-left-width: 2px; }
+        .card-corner-tr { top: 0; right: 0; border-top-width: 2px; border-right-width: 2px; }
+        .card-corner-bl { bottom: 0; left: 0; border-bottom-width: 2px; border-left-width: 2px; }
+        .card-corner-br { bottom: 0; right: 0; border-bottom-width: 2px; border-right-width: 2px; }
+
+    </style>
+</head>
+<body class="font-body-md overflow-x-hidden">
+<div class="scanline"></div>
+<!-- SideNavBar (Shared Component) -->
+<nav class="fixed left-0 top-0 h-screen flex flex-col z-50 w-sidebar-width bg-surface-container-lowest border-r border-panel-border">
+<!-- Brand/Header -->
+<div class="p-6 border-b border-panel-border flex flex-col items-start gap-4">
+<div class="w-12 h-12 rounded-sm border border-cyber-lime/50 overflow-hidden bg-surface-container flex items-center justify-center relative">
+<div class="card-corner card-corner-tl"></div>
+<div class="card-corner card-corner-tr"></div>
+<div class="card-corner card-corner-bl"></div>
+<div class="card-corner card-corner-br"></div>
+<img alt="University Crest" class="object-cover w-full h-full grayscale opacity-80" data-alt="A highly detailed crest logo for an elite engineering university. The crest features geometric patterns, micro-circuits, and sharp, angular lines on a deep black background. The lighting is harsh and directional, emphasizing metallic textures and a glowing neon green outline. The style is modern industrial, conveying absolute technical authority and high-stakes precision." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDIN58s8ZKoysqT4A16DQ9Xx-065_3ZC-iu4ujMs6AQrW2MYSpQBYnDfLxCiUCz4VAEL2oZi0G6OZjEQgw8MFB1lTZQNvUJycGUNfgfnWGygFZCE9Ou_dBpqq-C3y9eHflHmLiT-vOTYzHosniOLIPE5en213C2R6f4IeCZRR3PdgzLjtHe6tKkwpaQ6KndSm6q5WUywzaDxBHFmk_WKTTISdNVyCQUGh9eX9fDS3SaWAswkdw4rV_LHg"/>
+</div>
+<div>
+<h1 class="font-code-snippet text-code-snippet font-bold text-cyber-lime uppercase tracking-tighter">ST ALOYSIUS</h1>
+<p class="font-label-sm text-[9px] text-on-surface-variant uppercase tracking-widest mt-1">MISSION_CONTROL_v2.4</p>
+</div>
+</div>
+<!-- Active Node Monitoring -->
+<div class="p-4 border-b border-panel-border bg-surface-container-low">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-sm text-label-sm text-cyber-lime uppercase tracking-widest">Active Node</span>
+<div class="w-2 h-2 bg-cyber-lime pulse-dot"></div>
+</div>
+<div class="font-code-snippet text-[10px] text-on-surface-variant mb-1">ID: MC-ALPHA-09</div>
+<div class="font-code-snippet text-[10px] text-on-surface-variant">UPLINK: SECURE</div>
+</div>
+<!-- Navigation Tabs -->
+<div class="flex-1 overflow-y-auto py-4">
+<ul class="space-y-1">
+<!-- Directory (Active) -->
+<li>
+<a class="flex items-center gap-3 py-3 px-4 border-l-2 border-cyber-lime text-cyber-lime bg-cyber-lime/5 transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 0;">folder_open</span>
+<span class="font-code-snippet text-[12px] uppercase tracking-widest">Directory_Nodes</span>
+</a>
+</li>
+<!-- Events -->
+<li>
+<a class="flex items-center gap-3 py-3 px-4 border-l-2 border-transparent text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 0;">event</span>
+<span class="font-code-snippet text-[12px] uppercase tracking-widest">Event_Telemetry</span>
+</a>
+</li>
+<!-- Archive -->
+<li>
+<a class="flex items-center gap-3 py-3 px-4 border-l-2 border-transparent text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 0;">history</span>
+<span class="font-code-snippet text-[12px] uppercase tracking-widest">Archive_Logs</span>
+</a>
+</li>
+<!-- Analytics -->
+<li>
+<a class="flex items-center gap-3 py-3 px-4 border-l-2 border-transparent text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 0;">analytics</span>
+<span class="font-code-snippet text-[12px] uppercase tracking-widest">System_Analytics</span>
+</a>
+</li>
+</ul>
+</div>
+<!-- Footer Tab -->
+<div class="p-4 border-t border-panel-border bg-surface-container-low">
+<a class="flex items-center gap-3 py-2 px-3 border border-panel-border text-on-surface-variant hover:border-cyber-lime hover:text-cyber-lime transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 0;">terminal</span>
+<span class="font-code-snippet text-[11px] uppercase tracking-widest">Root_Terminal</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Area -->
+<div class="ml-sidebar-width min-h-screen flex flex-col relative pb-8">
+<!-- TopNavBar (Shared Component) -->
+<header class="flex justify-between items-center w-full px-6 h-14 bg-surface-container-lowest border-b border-panel-border z-40 sticky top-0 backdrop-blur-md bg-opacity-90">
+<div class="flex items-center gap-4">
+<span class="font-code-snippet text-[11px] text-cyber-lime font-bold uppercase tracking-widest px-2 py-1 border border-cyber-lime/30 bg-cyber-lime/10">[SYS_STATUS: OPTIMAL]</span>
+</div>
+<div class="flex items-center gap-6">
+<span class="font-code-snippet text-code-snippet text-on-surface-variant uppercase tracking-widest">T-MINUS: 00:00:00</span>
+<a class="font-code-snippet text-[11px] text-cyber-lime font-bold hover:text-white transition-all uppercase tracking-widest flex items-center gap-2 border border-cyber-lime/50 px-3 py-1 bg-surface-container-low" href="#">
+                    AUTH_ADMIN
+                    <span class="material-symbols-outlined text-[14px]">login</span>
+</a>
+<div class="w-8 h-8 border border-panel-border overflow-hidden bg-surface-container">
+<img alt="User Node Profile" class="object-cover w-full h-full grayscale" data-alt="A macro shot of a complex circuit board with glowing traces and microscopic components. The lighting is extremely dramatic, with deep shadows and intense highlights in cyan and lime green. The overall mood is cold, analytical, and highly advanced, fitting an elite engineering portal." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCGOizq3C_cGA47BVI-cPHS2c-tBQ96Gf4fdEtBNYgII1CCv3SsiJi-xueBzoVsLKWZYb4-MiupTMswSOpi1006cJeyzYIrbU_pnrzg3rrZUtF03HmiTk3zrI5bwzNc-92PKjyXaz3BTVbnEAX5NgrkZHmP3tlVRp-kqDqvhYKVr2z1Zs_KenTLlgv0mVTD-jwhqDvNH4XRrPo99sifr_yESQtzndPMSwOmq6bj3_pqFQCVYll9gQTD2A"/>
+</div>
+</div>
+</header>
+<!-- Canvas -->
+<main class="flex-1 p-8 grid grid-cols-12 gap-gutter max-w-7xl mx-auto w-full relative z-10">
+<!-- Hero Section -->
+<section class="col-span-12 relative h-80 mb-8 flex items-center border border-panel-border bg-surface-container-low overflow-hidden">
+<!-- Background Map Element (Abstract) -->
+<div class="absolute inset-0 crosshair-bg pointer-events-none"></div>
+<div class="absolute inset-0 opacity-20 pointer-events-none mix-blend-screen" data-alt="An abstract, top-down isometric blueprint of a massive futuristic server farm and engineering laboratory complex. Rendered in monochromatic midnight blue and faint cyan lines. The image is highly technical, dense with geometric shapes representing server racks, cooling pipes, and control nodes. It feels like a high-end CAD drawing or architectural schematic." data-location="Data Center Blueprint" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBROosmPFAo1EiqneLVIe5PH3r5h-41AbYXiDQv1fI8n5BSxNyMl5SUYx1L5SMLVQmNqvoIyyLzKJGZq5vSqHJIxQ51MIhIwzr5pP7YLsBNzZ19tvY6g6bVox90R8x6tfJHHZ28kWPGDiTBXHtxn8xEoEuzLylhdlCFqf0AlpLoaCAYIZbMbGxa84uZ65PTy-tHzaa-7rv1FTuBldgSU-Gg_V9CR56QOvyEOg02ib2VP95cFrEIkh-_Gg'); background-size: cover; background-position: center; filter: grayscale(100%) contrast(1.2);"></div>
+<div class="card-corner card-corner-tl"></div>
+<div class="card-corner card-corner-tr"></div>
+<div class="card-corner card-corner-bl"></div>
+<div class="card-corner card-corner-br"></div>
+<div class="relative z-10 p-12 w-full">
+<div class="flex justify-between items-start w-full">
+<div>
+<div class="inline-flex items-center gap-2 mb-4 px-3 py-1 border border-cyber-lime/30 bg-surface-container-lowest">
+<div class="w-1.5 h-1.5 bg-cyber-lime pulse-dot"></div>
+<span class="font-code-snippet text-[10px] text-cyber-lime uppercase tracking-widest">MISSION_CONTROL_ACTIVE</span>
+</div>
+<h2 class="font-code-snippet text-display-lg text-white mb-2 tracking-tighter uppercase">Mission Control v2.4</h2>
+<p class="font-code-snippet text-body-lg text-on-surface-variant max-w-2xl">Initialize telemetry protocols. Monitor active sector connections. Deploy resources across engineering grid.</p>
+</div>
+<div class="hidden md:flex flex-col items-end gap-2">
+<div class="font-code-snippet text-[10px] text-on-surface-variant uppercase text-right">GRID_LATENCY</div>
+<div class="font-code-snippet text-headline-md text-cyber-lime">14ms</div>
+<div class="w-32 h-8 flex items-end gap-1 opacity-50 mt-2">
+<div class="w-1/5 bg-cyber-lime h-1/4"></div>
+<div class="w-1/5 bg-cyber-lime h-2/4"></div>
+<div class="w-1/5 bg-cyber-lime h-full"></div>
+<div class="w-1/5 bg-cyber-lime h-1/4"></div>
+<div class="w-1/5 bg-cyber-lime h-3/4"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Directory Section -->
+<section class="col-span-12">
+<!-- Header Strip -->
+<div class="flex items-center justify-between border-b border-panel-border pb-4 mb-6">
+<div class="flex items-center gap-3">
+<span class="font-code-snippet text-[12px] text-cyber-lime uppercase tracking-widest">Sector 01: Active Connections</span>
+<span class="font-code-snippet text-[10px] text-on-surface-variant px-2 py-0.5 border border-panel-border bg-surface-container-lowest">GRID-VIEW</span>
+</div>
+</div>
+<!-- Controls -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
+<!-- Command Line Search -->
+<div class="relative w-full md:w-96 flex items-center group">
+<span class="absolute left-4 font-code-snippet text-cyber-lime">&gt;</span>
+<input class="w-full bg-surface-container-low border border-panel-border focus:border-cyber-lime text-white font-code-snippet text-code-snippet py-2 pl-8 pr-4 focus:ring-0 transition-colors placeholder:text-on-surface-variant/50 outline-none" placeholder="QUERY_SECTOR..." type="text"/>
+<div class="absolute right-0 top-0 bottom-0 w-1 bg-cyber-lime opacity-0 group-focus-within:opacity-100 transition-opacity"></div>
+</div>
+<!-- Filter Toggles -->
+<div class="flex items-center gap-2">
+<button class="px-4 py-1.5 border border-cyber-lime text-cyber-lime font-code-snippet text-[11px] bg-cyber-lime/10 hover:bg-cyber-lime hover:text-surface-container-lowest transition-colors uppercase tracking-widest">
+                            TECH_NODES
+                        </button>
+<button class="px-4 py-1.5 border border-panel-border text-on-surface-variant font-code-snippet text-[11px] hover:border-cyber-lime hover:text-cyber-lime transition-colors uppercase tracking-widest bg-surface-container-low">
+                            ARTS_NODES
+                        </button>
+<button class="px-4 py-1.5 border border-panel-border text-on-surface-variant font-code-snippet text-[11px] hover:border-cyber-lime hover:text-cyber-lime transition-colors uppercase tracking-widest bg-surface-container-low">
+                            BIZ_NODES
+                        </button>
+</div>
+</div>
+<!-- Nodes Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Card 1 -->
+<article class="border border-panel-border bg-surface-container-lowest p-5 flex flex-col gap-4 hover:border-cyber-lime transition-colors group relative overflow-hidden">
+<div class="card-corner card-corner-tl opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="card-corner card-corner-tr opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="card-corner card-corner-bl opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="card-corner card-corner-br opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<!-- Header -->
+<div class="flex justify-between items-start">
+<div class="w-10 h-10 border border-panel-border bg-surface-container-low flex items-center justify-center p-1">
+<span class="material-symbols-outlined text-cyber-lime text-[20px]">rocket_launch</span>
+</div>
+<div class="flex flex-col items-end">
+<span class="px-2 py-0.5 border border-panel-border bg-surface-container-low text-[9px] font-code-snippet text-on-surface-variant uppercase tracking-widest mb-1">TECH</span>
+<span class="font-code-snippet text-[9px] text-cyber-lime">LATENCY: 12ms</span>
+</div>
+</div>
+<!-- Content -->
+<div>
+<h3 class="font-code-snippet text-headline-md text-white mb-2 uppercase tracking-wide">AeroSpace Soc.</h3>
+<div class="font-code-snippet text-[11px] text-on-surface-variant flex items-center justify-between mb-1">
+<span>LIVE_CONNECTIONS</span>
+<span class="text-white">128</span>
+</div>
+<!-- Progress Bar (Visual Flair) -->
+<div class="w-full h-1 bg-surface-container-highest">
+<div class="h-full bg-cyber-lime w-3/4 relative">
+<div class="absolute right-0 top-0 bottom-0 w-1 bg-white"></div>
+</div>
+</div>
+</div>
+<!-- Action -->
+<div class="pt-4 mt-auto">
+<button class="w-full py-2 border border-cyber-lime text-cyber-lime font-code-snippet text-[11px] hover:bg-cyber-lime hover:text-surface-container-lowest transition-colors uppercase tracking-widest flex items-center justify-center gap-2">
+                                INIT_PROTOCOL
+                                <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</button>
+</div>
+</article>
+<!-- Card 2 -->
+<article class="border border-panel-border bg-surface-container-lowest p-5 flex flex-col gap-4 hover:border-cyber-lime transition-colors group relative overflow-hidden">
+<div class="card-corner card-corner-tl opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="card-corner card-corner-tr opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="card-corner card-corner-bl opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="card-corner card-corner-br opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="flex justify-between items-start">
+<div class="w-10 h-10 border border-panel-border bg-surface-container-low flex items-center justify-center p-1">
+<span class="material-symbols-outlined text-cyber-lime text-[20px]">memory</span>
+</div>
+<div class="flex flex-col items-end">
+<span class="px-2 py-0.5 border border-panel-border bg-surface-container-low text-[9px] font-code-snippet text-on-surface-variant uppercase tracking-widest mb-1">TECH</span>
+<span class="font-code-snippet text-[9px] text-cyber-lime">LATENCY: 08ms</span>
+</div>
+</div>
+<div>
+<h3 class="font-code-snippet text-headline-md text-white mb-2 uppercase tracking-wide">Hardware Eng.</h3>
+<div class="font-code-snippet text-[11px] text-on-surface-variant flex items-center justify-between mb-1">
+<span>LIVE_CONNECTIONS</span>
+<span class="text-white">256</span>
+</div>
+<div class="w-full h-1 bg-surface-container-highest">
+<div class="h-full bg-cyber-lime w-full relative">
+<div class="absolute right-0 top-0 bottom-0 w-1 bg-white"></div>
+</div>
+</div>
+</div>
+<div class="pt-4 mt-auto">
+<button class="w-full py-2 border border-cyber-lime text-cyber-lime font-code-snippet text-[11px] hover:bg-cyber-lime hover:text-surface-container-lowest transition-colors uppercase tracking-widest flex items-center justify-center gap-2">
+                                INIT_PROTOCOL
+                                <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</button>
+</div>
+</article>
+<!-- Card 3 -->
+<article class="border border-panel-border bg-surface-container-lowest p-5 flex flex-col gap-4 hover:border-cyber-lime transition-colors group relative overflow-hidden">
+<div class="card-corner card-corner-tl opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="card-corner card-corner-tr opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="card-corner card-corner-bl opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="card-corner card-corner-br opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="flex justify-between items-start">
+<div class="w-10 h-10 border border-panel-border bg-surface-container-low flex items-center justify-center p-1">
+<span class="material-symbols-outlined text-cyber-lime/50 text-[20px]">brush</span>
+</div>
+<div class="flex flex-col items-end">
+<span class="px-2 py-0.5 border border-panel-border bg-surface-container-low text-[9px] font-code-snippet text-on-surface-variant uppercase tracking-widest mb-1">ARTS</span>
+<span class="font-code-snippet text-[9px] text-on-surface-variant">LATENCY: 45ms</span>
+</div>
+</div>
+<div>
+<h3 class="font-code-snippet text-headline-md text-white/70 mb-2 uppercase tracking-wide">Digital Media</h3>
+<div class="font-code-snippet text-[11px] text-on-surface-variant flex items-center justify-between mb-1">
+<span>LIVE_CONNECTIONS</span>
+<span class="text-white/70">64</span>
+</div>
+<div class="w-full h-1 bg-surface-container-highest">
+<div class="h-full bg-cyber-lime/50 w-1/4 relative">
+<div class="absolute right-0 top-0 bottom-0 w-1 bg-white/50"></div>
+</div>
+</div>
+</div>
+<div class="pt-4 mt-auto">
+<button class="w-full py-2 border border-panel-border text-on-surface-variant font-code-snippet text-[11px] hover:border-cyber-lime hover:text-cyber-lime transition-colors uppercase tracking-widest flex items-center justify-center gap-2">
+                                INIT_PROTOCOL
+                                <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</button>
+</div>
+</article>
+</div>
+</section>
+</main>
+</div>
+<!-- Footer (Shared Component) -->
+<footer class="fixed bottom-0 left-sidebar-width right-0 h-8 flex justify-between items-center px-4 py-1 z-40 bg-surface-container-lowest border-t border-panel-border">
+<div class="flex items-center gap-4 flex-1 marquee-container">
+<span class="font-code-snippet text-[10px] text-cyber-lime marquee-content uppercase tracking-widest">
+                SYS_BOOT: COMPLETE | TELEMETRY_ACTIVE | CLUBS_LOADED: 06 | VISITOR_ID: 192.168.1.1 | NETWORK_LATENCY: 12ms | SECTOR_01_SECURE
+            </span>
+</div>
+<div class="flex items-center gap-6 bg-surface-container-lowest pl-4 border-l border-panel-border relative z-10">
+<a class="font-code-snippet text-[10px] text-on-surface-variant hover:text-white uppercase tracking-widest" href="#">PRIVACY_POLICY</a>
+<a class="font-code-snippet text-[10px] text-on-surface-variant hover:text-white uppercase tracking-widest" href="#">LEGAL_DOCS</a>
+<a class="font-code-snippet text-[10px] text-on-surface-variant hover:text-white uppercase tracking-widest" href="#">SYSTEM_REPORTS</a>
+<span class="font-code-snippet text-[10px] text-on-surface-variant uppercase tracking-widest ml-4">©2024 ST ALOYSIUS SYS • 200 OK</span>
+</div>
+</footer>
+</body></html>

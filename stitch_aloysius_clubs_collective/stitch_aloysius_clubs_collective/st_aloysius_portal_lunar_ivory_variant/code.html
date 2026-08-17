@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>St Aloysius Clubs Portal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;700;800&amp;family=Geist+Mono:wght@500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-surface": "#131b2e",
+                      "tertiary-fixed": "#dfe3e7",
+                      "secondary-fixed": "#e2e2e2",
+                      "surface-container-low": "#f2f3ff",
+                      "on-secondary-fixed": "#1a1c1c",
+                      "primary-fixed-dim": "#b8c4ff",
+                      "on-secondary-fixed-variant": "#454747",
+                      "tertiary": "#303539",
+                      "outline-variant": "#c4c5d5",
+                      "surface-tint": "#3755c3",
+                      "on-primary-fixed": "#001453",
+                      "inverse-primary": "#b8c4ff",
+                      "surface-container-highest": "#dae2fd",
+                      "on-tertiary-container": "#b8bcc0",
+                      "on-error": "#ffffff",
+                      "on-primary-container": "#a8b8ff",
+                      "primary": "#00288e",
+                      "surface-container-lowest": "#ffffff",
+                      "secondary-container": "#dfe0e0",
+                      "primary-container": "#1e40af",
+                      "secondary": "#5d5f5f",
+                      "primary-fixed": "#dde1ff",
+                      "surface-container-high": "#e2e7ff",
+                      "on-background": "#131b2e",
+                      "on-tertiary": "#ffffff",
+                      "on-primary-fixed-variant": "#173bab",
+                      "outline": "#757684",
+                      "surface-bright": "#faf8ff",
+                      "surface-dim": "#d2d9f4",
+                      "on-primary": "#ffffff",
+                      "surface-container": "#eaedff",
+                      "inverse-surface": "#283044",
+                      "error-container": "#ffdad6",
+                      "on-secondary-container": "#616363",
+                      "tertiary-fixed-dim": "#c3c7cb",
+                      "surface": "#faf8ff",
+                      "inverse-on-surface": "#eef0ff",
+                      "on-secondary": "#ffffff",
+                      "surface-variant": "#dae2fd",
+                      "on-error-container": "#93000a",
+                      "on-tertiary-fixed": "#171c1f",
+                      "on-tertiary-fixed-variant": "#43474b",
+                      "secondary-fixed-dim": "#c6c6c7",
+                      "background": "#faf8ff",
+                      "tertiary-container": "#474c4f",
+                      "on-surface-variant": "#444653",
+                      "error": "#ba1a1a"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "gutter": "24px",
+                      "margin-page": "40px",
+                      "unit": "4px",
+                      "container-max": "1280px"
+              },
+              "fontFamily": {
+                      "headline-md": [
+                              "Geist", "sans-serif"
+                      ],
+                      "display-lg-mobile": [
+                              "Geist", "sans-serif"
+                      ],
+                      "label-numeric": [
+                              "Geist Mono", "monospace"
+                      ],
+                      "display-lg": [
+                              "Geist", "sans-serif"
+                      ],
+                      "meta-technical": [
+                              "Geist Mono", "monospace"
+                      ],
+                      "body-sm": [
+                              "Geist", "sans-serif"
+                      ],
+                      "body-base": [
+                              "Geist", "sans-serif"
+                      ]
+              },
+              "fontSize": {
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "1.3",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "display-lg-mobile": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "-0.04em",
+                                      "fontWeight": "800"
+                              }
+                      ],
+                      "label-numeric": [
+                              "14px",
+                              {
+                                      "lineHeight": "1",
+                                      "letterSpacing": "0",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "1.1",
+                                      "letterSpacing": "-0.05em",
+                                      "fontWeight": "800"
+                              }
+                      ],
+                      "meta-technical": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.15em",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "body-sm": [
+                              "14px",
+                              {
+                                      "lineHeight": "1.5",
+                                      "letterSpacing": "0",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-base": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "letterSpacing": "0",
+                                      "fontWeight": "400"
+                              }
+                      ]
+              },
+              boxShadow: {
+                  'hard': '0 2px 0 0 rgba(226,232,240,1)',
+                  'hard-hover': '0 4px 0 0 rgba(226,232,240,1)',
+              }
+      },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .animate-stagger > * {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .animate-stagger > *:nth-child(1) { animation-delay: 0.1s; }
+        .animate-stagger > *:nth-child(2) { animation-delay: 0.2s; }
+        .animate-stagger > *:nth-child(3) { animation-delay: 0.3s; }
+        .animate-stagger > *:nth-child(4) { animation-delay: 0.4s; }
+        .animate-stagger > *:nth-child(5) { animation-delay: 0.5s; }
+        .animate-stagger > *:nth-child(6) { animation-delay: 0.6s; }
+
+        @keyframes fadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .bento-card {
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .bento-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 4px 0 0 rgba(226,232,240,1);
+            background-color: #FAFAFA;
+        }
+        
+        .bg-grid-pattern {
+            background-image: 
+                linear-gradient(to right, rgba(226, 232, 240, 0.4) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(226, 232, 240, 0.4) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-base antialiased min-h-screen flex flex-col relative selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopNavBar from JSON -->
+<nav class="bg-surface docked full-width top-0 border-b border-outline-variant shadow-[0_2px_0_0_rgba(226,232,240,1)] sticky z-50">
+<div class="flex justify-between items-center w-full px-margin-page h-16 max-w-container-max mx-auto">
+<div class="flex items-center gap-4">
+<div class="h-8 w-8 rounded bg-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary text-sm" style="font-variation-settings: 'FILL' 1;">account_balance</span>
+</div>
+<span class="text-body-base font-headline-md font-bold tracking-tighter text-primary">St Aloysius Engineering</span>
+</div>
+<div class="hidden md:flex gap-8 items-center h-full">
+<a class="h-full flex items-center text-on-surface-variant hover:text-primary transition-colors duration-200 text-body-sm font-body-sm" href="#">Directory</a>
+<a class="h-full flex items-center text-primary border-b-2 border-primary font-bold text-body-sm font-body-sm" href="#">Chapters</a>
+<a class="h-full flex items-center text-on-surface-variant hover:text-primary transition-colors duration-200 text-body-sm font-body-sm" href="#">Research</a>
+<a class="h-full flex items-center text-on-surface-variant hover:text-primary transition-colors duration-200 text-body-sm font-body-sm" href="#">Archive</a>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden md:flex items-center border border-outline-variant rounded-none px-3 py-1.5 bg-surface-container-lowest focus-within:border-primary transition-colors">
+<span class="material-symbols-outlined text-outline text-sm mr-2">search</span>
+<input class="bg-transparent border-none outline-none text-body-sm font-body-sm p-0 w-32 focus:ring-0" placeholder="Search..." type="text"/>
+</div>
+<button class="bg-primary text-on-primary px-4 py-2 rounded-none text-meta-technical font-meta-technical flex items-center gap-2 hover:bg-on-primary-fixed-variant transition-colors shadow-hard active:translate-y-0.5 active:shadow-none">
+<span class="material-symbols-outlined text-sm">terminal</span>
+                    Terminal
+                </button>
+<img alt="University Crest" class="w-8 h-8 rounded-none border border-outline-variant" data-alt="A minimalist university crest graphic representing academic excellence, featuring a shield and architectural elements, high contrast against a light background, clean lines, premium digital vector art style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAs-tNNB9pLQFadqNj7LblLlv5GyCdqwQ__ts7Cfm89cBerdGBjbGoRd6Oo8eT46SAkENfvY0khl4ZyAbEdqHN-L45NCxDx9NkazmRzKGgr_IJBem3mqVbpw2eg7hUmM_l4wMlgPvf8sLjpVp8b36_L5zOZyxQ9Jm0FYCBrvwQZOAai4XjayQ8Ml_sjL896dA6MHmnswcu3poRVgIXZCRs05biEVu9brRgIPUOzurJWDBdYviJN1IGulw"/>
+</div>
+</div>
+</nav>
+<!-- Main Content -->
+<main class="flex-grow w-full max-w-container-max mx-auto px-margin-page py-20 relative overflow-hidden">
+<!-- Background Grid & Wordmark -->
+<div class="absolute inset-0 bg-grid-pattern -z-20"></div>
+<div class="absolute top-0 left-0 w-full overflow-hidden flex justify-center -z-10 pointer-events-none opacity-5">
+<h1 class="text-[20vw] font-display-lg font-extrabold tracking-tighter text-transparent" style="-webkit-text-stroke: 2px #131b2e;">CLUBS</h1>
+</div>
+<!-- Hero Section -->
+<section class="grid grid-cols-1 md:grid-cols-12 gap-gutter mb-32 items-center">
+<div class="col-span-1 md:col-span-8 flex flex-col items-start gap-6">
+<div class="bg-surface-container border border-outline-variant px-3 py-1 text-meta-technical font-meta-technical text-primary inline-flex items-center gap-2 shadow-hard">
+<span class="w-2 h-2 bg-primary"></span>
+                    SYSTEM ONLINE
+                </div>
+<h1 class="text-display-lg-mobile md:text-display-lg font-display-lg text-on-surface leading-tight">
+                    Find your <span class="bg-clip-text text-transparent bg-gradient-to-r from-primary to-[#b45309]">club</span><br/>
+                    at St Aloysius.
+                </h1>
+<p class="text-body-base font-body-base text-on-surface-variant max-w-2xl border-l-2 border-primary pl-4">
+                    Explore recognized chapters and student organizations within the engineering directory. Filter by technical domain, join active projects, and access structural resources.
+                </p>
+<div class="flex gap-4 mt-4">
+<button class="bg-primary text-on-primary px-6 py-3 text-body-sm font-label-numeric uppercase shadow-hard hover:bg-on-primary-fixed-variant transition-all hover:-translate-y-0.5 active:translate-y-0.5 active:shadow-none">
+                        Browse Directory
+                    </button>
+<button class="border border-primary text-primary px-6 py-3 text-body-sm font-label-numeric uppercase hover:bg-surface-container-low transition-colors shadow-hard">
+                        View Matrix
+                    </button>
+</div>
+</div>
+<div class="col-span-1 md:col-span-4 relative h-64 md:h-96 hidden md:block">
+<!-- Floating logo cluster abstraction -->
+<div class="absolute top-1/4 right-10 w-24 h-24 bg-surface-container-lowest border border-outline-variant shadow-hard flex items-center justify-center rotate-3 hover:rotate-0 transition-transform">
+<span class="material-symbols-outlined text-primary text-4xl">memory</span>
+</div>
+<div class="absolute bottom-1/4 right-1/4 w-32 h-32 bg-primary text-on-primary shadow-hard flex items-center justify-center -rotate-6 hover:rotate-0 transition-transform">
+<span class="material-symbols-outlined text-4xl">architecture</span>
+</div>
+<div class="absolute top-1/2 left-10 w-20 h-20 bg-surface border border-outline-variant shadow-hard flex items-center justify-center rotate-12 hover:rotate-0 transition-transform">
+<span class="material-symbols-outlined text-on-surface-variant text-3xl">lightbulb</span>
+</div>
+</div>
+</section>
+<!-- Directory Section -->
+<section class="relative">
+<div class="absolute top-0 right-0 text-[120px] font-label-numeric text-on-surface opacity-5 leading-none pointer-events-none -mt-10">01</div>
+<div class="flex justify-between items-end border-b-2 border-on-surface pb-4 mb-12">
+<div>
+<h2 class="text-headline-md font-headline-md text-on-surface">Directory Matrix</h2>
+<p class="text-meta-technical font-meta-technical text-on-surface-variant mt-2 uppercase tracking-widest">Active Organizations . SY 2024</p>
+</div>
+<div class="flex gap-2">
+<button class="w-8 h-8 border border-outline-variant flex items-center justify-center hover:bg-surface-container shadow-hard active:translate-y-0.5">
+<span class="material-symbols-outlined text-sm">grid_view</span>
+</button>
+<button class="w-8 h-8 border border-outline-variant flex items-center justify-center text-outline hover:bg-surface-container shadow-hard active:translate-y-0.5">
+<span class="material-symbols-outlined text-sm">view_list</span>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter animate-stagger">
+<!-- Club 1: Entrepreneurs -->
+<div class="bento-card bg-surface-container-lowest border border-outline-variant relative overflow-hidden flex flex-col h-full shadow-hard group cursor-pointer">
+<div class="h-1 w-full bg-primary absolute top-0 left-0"></div>
+<div class="p-6 flex-grow flex flex-col">
+<div class="flex justify-between items-start mb-6">
+<span class="text-meta-technical font-meta-technical text-on-surface-variant">01 / BIZ</span>
+<div class="border border-primary text-primary px-2 py-0.5 text-[10px] font-meta-technical uppercase tracking-wider">Stamp: Active</div>
+</div>
+<div class="w-12 h-12 bg-surface-container flex items-center justify-center border border-outline-variant mb-4">
+<span class="material-symbols-outlined text-primary">trending_up</span>
+</div>
+<h3 class="text-headline-md font-headline-md text-on-surface mb-2">Entrepreneurs</h3>
+<p class="text-body-sm font-body-sm text-on-surface-variant flex-grow line-clamp-3">Innovation and startup incubator for engineering students focusing on commercialization of technical projects.</p>
+<div class="mt-6 pt-4 border-t border-outline-variant flex justify-between items-center opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="text-meta-technical font-meta-technical text-primary">VIEW DOSSIER</span>
+<span class="material-symbols-outlined text-primary text-sm">arrow_forward</span>
+</div>
+</div>
+</div>
+<!-- Club 2: Drama -->
+<div class="bento-card bg-surface-container-lowest border border-outline-variant relative overflow-hidden flex flex-col h-full shadow-hard group cursor-pointer">
+<div class="h-1 w-full bg-primary absolute top-0 left-0"></div>
+<div class="p-6 flex-grow flex flex-col">
+<div class="flex justify-between items-start mb-6">
+<span class="text-meta-technical font-meta-technical text-on-surface-variant">02 / ARTS</span>
+<div class="border border-outline-variant text-on-surface-variant px-2 py-0.5 text-[10px] font-meta-technical uppercase tracking-wider">Stamp: Active</div>
+</div>
+<div class="w-12 h-12 bg-surface-container flex items-center justify-center border border-outline-variant mb-4">
+<span class="material-symbols-outlined text-primary">theater_comedy</span>
+</div>
+<h3 class="text-headline-md font-headline-md text-on-surface mb-2">Drama Society</h3>
+<p class="text-body-sm font-body-sm text-on-surface-variant flex-grow line-clamp-3">Technical theater, set construction, and performance arts integration for the engineering mind.</p>
+<div class="mt-6 pt-4 border-t border-outline-variant flex justify-between items-center opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="text-meta-technical font-meta-technical text-primary">VIEW DOSSIER</span>
+<span class="material-symbols-outlined text-primary text-sm">arrow_forward</span>
+</div>
+</div>
+</div>
+<!-- Club 3: VISORA -->
+<div class="bento-card bg-surface-container-lowest border border-outline-variant relative overflow-hidden flex flex-col h-full shadow-hard group cursor-pointer">
+<div class="h-1 w-full bg-primary absolute top-0 left-0"></div>
+<div class="p-6 flex-grow flex flex-col">
+<div class="flex justify-between items-start mb-6">
+<span class="text-meta-technical font-meta-technical text-on-surface-variant">03 / MEDIA</span>
+<div class="border border-outline-variant text-on-surface-variant px-2 py-0.5 text-[10px] font-meta-technical uppercase tracking-wider">Stamp: Active</div>
+</div>
+<div class="w-12 h-12 bg-surface-container flex items-center justify-center border border-outline-variant mb-4">
+<span class="material-symbols-outlined text-primary">photo_camera</span>
+</div>
+<h3 class="text-headline-md font-headline-md text-on-surface mb-2">VISORA</h3>
+<p class="text-body-sm font-body-sm text-on-surface-variant flex-grow line-clamp-3">Visual arts and media production chapter utilizing advanced digital tools and rendering pipelines.</p>
+<div class="mt-6 pt-4 border-t border-outline-variant flex justify-between items-center opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="text-meta-technical font-meta-technical text-primary">VIEW DOSSIER</span>
+<span class="material-symbols-outlined text-primary text-sm">arrow_forward</span>
+</div>
+</div>
+</div>
+<!-- Club 4: SDG -->
+<div class="bento-card bg-surface-container-lowest border border-outline-variant relative overflow-hidden flex flex-col h-full shadow-hard group cursor-pointer">
+<div class="h-1 w-full bg-[#16a34a] absolute top-0 left-0"></div>
+<div class="p-6 flex-grow flex flex-col">
+<div class="flex justify-between items-start mb-6">
+<span class="text-meta-technical font-meta-technical text-on-surface-variant">04 / SUSTAIN</span>
+<div class="border border-outline-variant text-on-surface-variant px-2 py-0.5 text-[10px] font-meta-technical uppercase tracking-wider">Stamp: Active</div>
+</div>
+<div class="w-12 h-12 bg-surface-container flex items-center justify-center border border-outline-variant mb-4">
+<span class="material-symbols-outlined text-[#16a34a]">public</span>
+</div>
+<h3 class="text-headline-md font-headline-md text-on-surface mb-2">SDG Chapter</h3>
+<p class="text-body-sm font-body-sm text-on-surface-variant flex-grow line-clamp-3">Sustainable Development Goals implementation through engineering solutions and environmental analytics.</p>
+<div class="mt-6 pt-4 border-t border-outline-variant flex justify-between items-center opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="text-meta-technical font-meta-technical text-[#16a34a]">VIEW DOSSIER</span>
+<span class="material-symbols-outlined text-[#16a34a] text-sm">arrow_forward</span>
+</div>
+</div>
+</div>
+<!-- Club 5: VT-ENG -->
+<div class="bento-card bg-surface-container-lowest border border-outline-variant relative overflow-hidden flex flex-col h-full shadow-hard group cursor-pointer">
+<div class="h-1 w-full bg-primary absolute top-0 left-0"></div>
+<div class="p-6 flex-grow flex flex-col">
+<div class="flex justify-between items-start mb-6">
+<span class="text-meta-technical font-meta-technical text-on-surface-variant">05 / TECH</span>
+<div class="border border-outline-variant text-on-surface-variant px-2 py-0.5 text-[10px] font-meta-technical uppercase tracking-wider">Stamp: Active</div>
+</div>
+<div class="w-12 h-12 bg-surface-container flex items-center justify-center border border-outline-variant mb-4">
+<span class="material-symbols-outlined text-primary">robot_2</span>
+</div>
+<h3 class="text-headline-md font-headline-md text-on-surface mb-2">VT-ENG</h3>
+<p class="text-body-sm font-body-sm text-on-surface-variant flex-grow line-clamp-3">Core technical engineering society focusing on robotics, automation, and advanced manufacturing systems.</p>
+<div class="mt-6 pt-4 border-t border-outline-variant flex justify-between items-center opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="text-meta-technical font-meta-technical text-primary">VIEW DOSSIER</span>
+<span class="material-symbols-outlined text-primary text-sm">arrow_forward</span>
+</div>
+</div>
+</div>
+<!-- Club 6: Decibel -->
+<div class="bento-card bg-surface-container-lowest border border-outline-variant relative overflow-hidden flex flex-col h-full shadow-hard group cursor-pointer">
+<div class="h-1 w-full bg-primary absolute top-0 left-0"></div>
+<div class="p-6 flex-grow flex flex-col">
+<div class="flex justify-between items-start mb-6">
+<span class="text-meta-technical font-meta-technical text-on-surface-variant">06 / AUDIO</span>
+<div class="border border-outline-variant text-on-surface-variant px-2 py-0.5 text-[10px] font-meta-technical uppercase tracking-wider">Stamp: Active</div>
+</div>
+<div class="w-12 h-12 bg-surface-container flex items-center justify-center border border-outline-variant mb-4">
+<span class="material-symbols-outlined text-primary">graphic_eq</span>
+</div>
+<h3 class="text-headline-md font-headline-md text-on-surface mb-2">Decibel</h3>
+<p class="text-body-sm font-body-sm text-on-surface-variant flex-grow line-clamp-3">Acoustical engineering, sound design, and signal processing study group.</p>
+<div class="mt-6 pt-4 border-t border-outline-variant flex justify-between items-center opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="text-meta-technical font-meta-technical text-primary">VIEW DOSSIER</span>
+<span class="material-symbols-outlined text-primary text-sm">arrow_forward</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer from JSON -->
+<footer class="bg-surface-container-lowest full-width bottom-0 border-t border-outline-variant">
+<div class="w-full py-12 px-margin-page flex flex-col md:flex-row justify-between items-center max-w-container-max mx-auto gap-8">
+<div class="text-headline-md font-headline-md text-primary font-bold tracking-tighter">
+                St Aloysius
+            </div>
+<div class="flex flex-wrap justify-center gap-6">
+<a class="text-body-sm font-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="#">Governance</a>
+<a class="text-body-sm font-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="#">Ethics</a>
+<a class="text-body-sm font-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="#">Contact</a>
+<a class="text-body-sm font-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="#">Infrastructure</a>
+</div>
+<div class="text-meta-technical font-meta-technical text-on-surface-variant text-center md:text-right">
+                © 2024 St Aloysius School of Engineering. All rights reserved. Precision in Excellence.
+            </div>
+</div>
+</footer>
+</body></html>

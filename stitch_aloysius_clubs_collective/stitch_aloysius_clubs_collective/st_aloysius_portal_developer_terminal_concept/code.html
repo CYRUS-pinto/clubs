@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>St Aloysius Clubs Portal - Terminal Environment</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-container": "#d8e3fa",
+                    "midnight-surface": "#081425",
+                    "on-primary": "#2b3400",
+                    "tertiary-fixed": "#d8e3fa",
+                    "outline": "#8f9378",
+                    "surface-container": "#1e2020",
+                    "inverse-primary": "#556500",
+                    "primary-fixed": "#cdf200",
+                    "surface-tint": "#b4d400",
+                    "on-secondary-fixed": "#101c2d",
+                    "coordinate-line": "rgba(217, 255, 0, 0.05)",
+                    "tertiary": "#ffffff",
+                    "on-error-container": "#ffdad6",
+                    "on-secondary": "#263143",
+                    "primary-fixed-dim": "#b4d400",
+                    "on-tertiary-fixed-variant": "#3c475a",
+                    "on-error": "#690005",
+                    "on-tertiary-fixed": "#111c2d",
+                    "surface-container-lowest": "#0c0f0f",
+                    "on-primary-fixed": "#181e00",
+                    "background": "#121414",
+                    "primary": "#ffffff",
+                    "on-secondary-fixed-variant": "#3c475a",
+                    "secondary": "#bbc7de",
+                    "status-critical": "#FF3B3B",
+                    "on-primary-container": "#5a6b00",
+                    "on-surface-variant": "#c5c9ac",
+                    "surface-container-highest": "#333535",
+                    "surface-bright": "#37393a",
+                    "error-container": "#93000a",
+                    "tertiary-fixed-dim": "#bcc7de",
+                    "surface-variant": "#333535",
+                    "surface-container-low": "#1a1c1c",
+                    "surface": "#121414",
+                    "panel-border": "#1F2A3C",
+                    "surface-container-high": "#282a2b",
+                    "on-primary-fixed-variant": "#3f4c00",
+                    "on-tertiary": "#263142",
+                    "on-secondary-container": "#adb9d0",
+                    "inverse-surface": "#e2e2e2",
+                    "secondary-fixed": "#d7e3fb",
+                    "on-surface": "#e2e2e2",
+                    "on-tertiary-container": "#5a6579",
+                    "outline-variant": "#454932",
+                    "surface-dim": "#121414",
+                    "cyber-lime": "#D9FF00",
+                    "secondary-fixed-dim": "#bbc7de",
+                    "primary-container": "#cdf200",
+                    "on-background": "#e2e2e2",
+                    "status-nominal": "#D9FF00",
+                    "secondary-container": "#3e495d",
+                    "inverse-on-surface": "#2f3131",
+                    "error": "#ffb4ab"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-mobile": "16px",
+                    "margin-desktop": "32px",
+                    "sidebar-width": "280px",
+                    "terminal-height": "200px",
+                    "unit": "4px",
+                    "gutter": "16px",
+                    "panel-gap": "1px"
+            },
+            "fontFamily": {
+                    "headline-md": ["JetBrains Mono", "monospace"],
+                    "headline-lg": ["JetBrains Mono", "monospace"],
+                    "headline-lg-mobile": ["JetBrains Mono", "monospace"],
+                    "display-lg": ["JetBrains Mono", "monospace"],
+                    "body-lg": ["JetBrains Mono", "monospace"],
+                    "label-sm": ["JetBrains Mono", "monospace"],
+                    "code-snippet": ["JetBrains Mono", "monospace"],
+                    "body-md": ["JetBrains Mono", "monospace"]
+            },
+            "fontSize": {
+                    "headline-md": ["16px", {"lineHeight": "1.4", "letterSpacing": "0.02em", "fontWeight": "700"}],
+                    "headline-lg": ["24px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "headline-lg-mobile": ["20px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "display-lg": ["32px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "body-lg": ["14px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "label-sm": ["11px", {"lineHeight": "1.2", "letterSpacing": "0.08em", "fontWeight": "500"}],
+                    "code-snippet": ["13px", {"lineHeight": "1.4", "fontWeight": "400"}],
+                    "body-md": ["13px", {"lineHeight": "1.5", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: theme('colors.midnight-surface');
+            color: theme('colors.on-surface');
+        }
+        
+        .pulse-dot {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 0.5; }
+            50% { opacity: 1; }
+            100% { opacity: 0.5; }
+        }
+
+        /* Custom Scrollbar for IDE feel */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: theme('colors.surface-container-lowest');
+        }
+        ::-webkit-scrollbar-thumb {
+            background: theme('colors.panel-border');
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: theme('colors.cyber-lime');
+        }
+
+        /* Syntax Highlighting Colors */
+        .token-key { color: #9cdcfe; }
+        .token-string { color: #ce9178; }
+        .token-number { color: #b5cea8; }
+        .token-boolean { color: #569cd6; }
+        .token-comment { color: #6a9955; }
+        .token-punctuation { color: #d4d4d4; }
+    </style>
+</head>
+<body class="font-body-md overflow-hidden h-screen flex flex-col">
+<!-- TopMenuBar (IDE Style) -->
+<header class="flex justify-between items-center w-full px-4 h-10 bg-surface border-b border-panel-border z-50 flex-shrink-0">
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-2">
+<span class="w-4 h-4 rounded-full bg-cyber-lime/20 flex items-center justify-center">
+<span class="w-2 h-2 rounded-full bg-cyber-lime"></span>
+</span>
+<span class="font-label-sm text-label-sm text-white font-bold uppercase tracking-widest">ST_ALOYSIUS_ENV</span>
+</div>
+<nav class="hidden md:flex gap-4">
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-white transition-colors" href="#">File</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-white transition-colors" href="#">Edit</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-white transition-colors" href="#">View</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-white transition-colors" href="#">Terminal</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-white transition-colors" href="#">Help</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden md:flex items-center gap-2 px-2 py-1 bg-surface-container-lowest border border-panel-border rounded-sm">
+<span class="material-symbols-outlined text-[14px] text-on-surface-variant">search</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Search nodes... (Ctrl+P)</span>
+</div>
+<span class="font-code-snippet text-code-snippet text-cyber-lime uppercase">12:00:00_UTC</span>
+<div class="w-6 h-6 rounded-sm border border-panel-border overflow-hidden bg-surface-container">
+<img alt="User Node Profile" class="object-cover w-full h-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCGOizq3C_cGA47BVI-cPHS2c-tBQ96Gf4fdEtBNYgII1CCv3SsiJi-xueBzoVsLKWZYb4-MiupTMswSOpi1006cJeyzYIrbU_pnrzg3rrZUtF03HmiTk3zrI5bwzNc-92PKjyXaz3BTVbnEAX5NgrkZHmP3tlVRp-kqDqvhYKVr2z1Zs_KenTLlgv0mVTD-jwhqDvNH4XRrPo99sifr_yESQtzndPMSwOmq6bj3_pqFQCVYll9gQTD2A"/>
+</div>
+</div>
+</header>
+<div class="flex flex-1 overflow-hidden">
+<!-- SideNavBar (Tree View) -->
+<aside class="w-sidebar-width bg-midnight-surface border-r border-panel-border flex flex-col flex-shrink-0 h-full">
+<div class="px-4 py-2 border-b border-panel-border flex justify-between items-center bg-surface-container-low">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">EXPLORER</span>
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant cursor-pointer hover:text-white">more_horiz</span>
+</div>
+<div class="flex-1 overflow-y-auto py-2">
+<!-- Root Folder -->
+<div class="px-2">
+<div class="flex items-center gap-1 py-1 cursor-pointer hover:bg-surface-container-lowest group">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant group-hover:text-white">keyboard_arrow_down</span>
+<span class="font-label-sm text-label-sm text-white uppercase font-bold">ALO_CLUBS_WORKSPACE</span>
+</div>
+<!-- Tech Subfolder -->
+<div class="pl-4 mt-1">
+<div class="flex items-center gap-1 py-1 cursor-pointer hover:bg-surface-container-lowest group">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant group-hover:text-white">keyboard_arrow_down</span>
+<span class="material-symbols-outlined text-[16px] text-cyber-lime">folder</span>
+<span class="font-code-snippet text-code-snippet text-on-surface-variant group-hover:text-white">tech_sector/</span>
+</div>
+<!-- Files -->
+<div class="pl-6">
+<div class="flex items-center gap-2 py-1 px-2 cursor-pointer bg-cyber-lime/10 border-l border-cyber-lime text-cyber-lime">
+<span class="material-symbols-outlined text-[14px]">description</span>
+<span class="font-code-snippet text-code-snippet">aerospace_soc.json</span>
+</div>
+<div class="flex items-center gap-2 py-1 px-2 cursor-pointer hover:bg-surface-container-lowest text-on-surface-variant hover:text-white">
+<span class="material-symbols-outlined text-[14px]">description</span>
+<span class="font-code-snippet text-code-snippet">hardware_eng.json</span>
+</div>
+<div class="flex items-center gap-2 py-1 px-2 cursor-pointer hover:bg-surface-container-lowest text-on-surface-variant hover:text-white">
+<span class="material-symbols-outlined text-[14px]">description</span>
+<span class="font-code-snippet text-code-snippet">software_dev.json</span>
+</div>
+</div>
+</div>
+<!-- Arts Subfolder -->
+<div class="pl-4 mt-1">
+<div class="flex items-center gap-1 py-1 cursor-pointer hover:bg-surface-container-lowest group">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant group-hover:text-white">keyboard_arrow_right</span>
+<span class="material-symbols-outlined text-[16px] text-outline">folder</span>
+<span class="font-code-snippet text-code-snippet text-on-surface-variant group-hover:text-white">arts_sector/</span>
+</div>
+</div>
+<!-- Biz Subfolder -->
+<div class="pl-4 mt-1">
+<div class="flex items-center gap-1 py-1 cursor-pointer hover:bg-surface-container-lowest group">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant group-hover:text-white">keyboard_arrow_right</span>
+<span class="material-symbols-outlined text-[16px] text-outline">folder</span>
+<span class="font-code-snippet text-code-snippet text-on-surface-variant group-hover:text-white">biz_sector/</span>
+</div>
+</div>
+<!-- System Files -->
+<div class="pl-4 mt-2 pt-2 border-t border-panel-border/50">
+<div class="flex items-center gap-2 py-1 cursor-pointer hover:bg-surface-container-lowest text-on-surface-variant hover:text-white">
+<span class="material-symbols-outlined text-[14px]">settings</span>
+<span class="font-code-snippet text-code-snippet">config.sys</span>
+</div>
+<div class="flex items-center gap-2 py-1 cursor-pointer hover:bg-surface-container-lowest text-on-surface-variant hover:text-white">
+<span class="material-symbols-outlined text-[14px]">info</span>
+<span class="font-code-snippet text-code-snippet">README.md</span>
+</div>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Editor Area -->
+<main class="flex-1 flex flex-col h-full bg-surface relative z-10 overflow-hidden">
+<!-- Editor Tabs -->
+<div class="flex h-10 border-b border-panel-border bg-surface-container-low flex-shrink-0">
+<div class="flex items-center gap-2 px-4 border-r border-panel-border bg-surface text-cyber-lime border-t-2 border-t-cyber-lime cursor-pointer">
+<span class="material-symbols-outlined text-[14px]">description</span>
+<span class="font-code-snippet text-code-snippet">aerospace_soc.json</span>
+<span class="material-symbols-outlined text-[14px] hover:text-white ml-2">close</span>
+</div>
+<div class="flex items-center gap-2 px-4 border-r border-panel-border text-on-surface-variant hover:bg-surface cursor-pointer">
+<span class="material-symbols-outlined text-[14px]">info</span>
+<span class="font-code-snippet text-code-snippet">README.md</span>
+<span class="material-symbols-outlined text-[14px] hover:text-white ml-2">close</span>
+</div>
+</div>
+<!-- Breadcrumbs -->
+<div class="flex items-center gap-2 px-4 py-1 border-b border-panel-border bg-surface-container-lowest flex-shrink-0">
+<span class="font-label-sm text-label-sm text-on-surface-variant">ALO_CLUBS_WORKSPACE</span>
+<span class="material-symbols-outlined text-[14px] text-on-surface-variant">chevron_right</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">tech_sector</span>
+<span class="material-symbols-outlined text-[14px] text-on-surface-variant">chevron_right</span>
+<span class="font-label-sm text-label-sm text-cyber-lime">aerospace_soc.json</span>
+</div>
+<!-- Source Code View -->
+<div class="flex-1 overflow-auto p-4 flex">
+<!-- Line Numbers -->
+<div class="w-12 flex-shrink-0 text-right pr-4 font-code-snippet text-code-snippet text-panel-border select-none flex flex-col">
+<span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span><span>22</span><span>23</span>
+</div>
+<!-- Code Content -->
+<pre class="font-code-snippet text-code-snippet flex-1 m-0"><span class="token-punctuation">{</span>
+  <span class="token-key">"id"</span><span class="token-punctuation">:</span> <span class="token-string">"NODE_AERO_01"</span><span class="token-punctuation">,</span>
+  <span class="token-key">"name"</span><span class="token-punctuation">:</span> <span class="token-string">"AeroSpace Society"</span><span class="token-punctuation">,</span>
+  <span class="token-key">"sector"</span><span class="token-punctuation">:</span> <span class="token-string">"TECH"</span><span class="token-punctuation">,</span>
+  <span class="token-key">"status"</span><span class="token-punctuation">:</span> <span class="token-string">"ONLINE"</span><span class="token-punctuation">,</span>
+  <span class="token-key">"connections"</span><span class="token-punctuation">:</span> <span class="token-number">128</span><span class="token-punctuation">,</span>
+  
+  <span class="token-comment">// Core directives and mission parameters</span>
+  <span class="token-key">"description"</span><span class="token-punctuation">:</span> <span class="token-string">"Dedicated to the design, construction, and deployment of sub-orbital payloads and autonomous drone swarms."</span><span class="token-punctuation">,</span>
+  
+  <span class="token-key">"metrics"</span><span class="token-punctuation">:</span> <span class="token-punctuation">{</span>
+    <span class="token-key">"projects_active"</span><span class="token-punctuation">:</span> <span class="token-number">4</span><span class="token-punctuation">,</span>
+    <span class="token-key">"budget_allocation"</span><span class="token-punctuation">:</span> <span class="token-string">"TIER_A"</span><span class="token-punctuation">,</span>
+    <span class="token-key">"lab_access"</span><span class="token-punctuation">:</span> <span class="token-boolean">true</span>
+  <span class="token-punctuation">}</span><span class="token-punctuation">,</span>
+
+  <span class="token-key">"actions"</span><span class="token-punctuation">:</span> <span class="token-punctuation">[</span>
+    <span class="token-string">"INITIALIZE_LINK"</span><span class="token-punctuation">,</span>
+    <span class="token-string">"VIEW_SCHEMATICS"</span><span class="token-punctuation">,</span>
+    <span class="token-string">"REQUEST_JOIN"</span>
+  <span class="token-punctuation">]</span>
+<span class="token-punctuation">}</span><span class="cursor animate-pulse inline-block w-2 h-4 bg-cyber-lime align-middle ml-1"></span></pre>
+</div>
+<div class="p-4 border-t border-panel-border bg-surface-container-lowest flex gap-4">
+<button class="px-6 py-2 bg-cyber-lime text-midnight-surface font-label-sm text-label-sm font-bold hover:bg-white transition-colors uppercase tracking-widest flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[16px]">play_arrow</span>
+        EXECUTE: INITIALIZE_LINK
+    </button>
+<button class="px-6 py-2 border border-panel-border text-on-surface-variant font-label-sm text-label-sm hover:border-cyber-lime hover:text-cyber-lime transition-colors uppercase tracking-widest">
+        VIEW_SCHEMATICS
+    </button>
+</div>
+</main>
+</div>
+<!-- Bottom Terminal Panel -->
+<footer class="h-terminal-height flex flex-col flex-shrink-0 bg-midnight-surface border-t border-panel-border z-40 w-full relative">
+<!-- Terminal Header/Tabs -->
+<div class="flex h-8 border-b border-panel-border bg-surface-container-lowest">
+<div class="flex items-center gap-2 px-4 border-r border-panel-border text-on-surface-variant hover:text-white cursor-pointer font-label-sm text-label-sm uppercase tracking-widest">
+        PROBLEMS <span class="px-1 bg-surface-container-highest rounded-sm text-[10px]">0</span>
+</div>
+<div class="flex items-center gap-2 px-4 border-r border-panel-border text-on-surface-variant hover:text-white cursor-pointer font-label-sm text-label-sm uppercase tracking-widest">
+        OUTPUT
+    </div>
+<div class="flex items-center gap-2 px-4 border-r border-panel-border border-b-2 border-b-cyber-lime text-cyber-lime cursor-pointer font-label-sm text-label-sm uppercase tracking-widest">
+        TERMINAL
+    </div>
+<div class="ml-auto flex items-center gap-2 px-2">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant hover:text-white cursor-pointer">add</span>
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant hover:text-white cursor-pointer">delete</span>
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant hover:text-white cursor-pointer">keyboard_arrow_down</span>
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant hover:text-white cursor-pointer">close</span>
+</div>
+</div>
+<!-- Terminal Content -->
+<div class="flex-1 overflow-y-auto p-2 font-code-snippet text-code-snippet">
+<div class="text-on-surface-variant mb-1">St Aloysius Node Terminal v2.4.1</div>
+<div class="flex mb-1">
+<span class="text-cyber-lime mr-2">root@aloysius:~/workspace/tech_sector$</span>
+<span class="text-white">./init_scan.sh</span>
+</div>
+<div class="text-on-surface-variant mb-1">[INFO] Scanning sector for active nodes...</div>
+<div class="text-on-surface-variant mb-1">[INFO] Found 3 nodes matching criteria.</div>
+<div class="text-on-surface-variant mb-1">[OK] NODE_AERO_01 initialized successfully. Connections: 128. Latency: 12ms.</div>
+<div class="flex">
+<span class="text-cyber-lime mr-2">root@aloysius:~/workspace/tech_sector$</span>
+<span class="w-2 h-4 bg-cyber-lime animate-pulse inline-block align-middle"></span>
+</div>
+</div>
+<!-- Status Bar -->
+<div class="h-6 bg-cyber-lime text-midnight-surface flex justify-between items-center px-2 font-label-sm text-[10px] uppercase font-bold tracking-wider">
+<div class="flex items-center gap-4">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[12px]">code</span> JSON</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[12px]">sync</span> MAIN*</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[12px]">error</span> 0 <span class="material-symbols-outlined text-[12px] ml-1">warning</span> 0</span>
+</div>
+<div class="flex items-center gap-4">
+<span>Ln 23, Col 2</span>
+<span>Spaces: 2</span>
+<span>UTF-8</span>
+<span>LF</span>
+<span>{ } Prettier</span>
+</div>
+</div>
+</footer>
+</body></html>

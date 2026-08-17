@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>St Aloysius Clubs Portal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface": "#081425",
+                        "on-primary-container": "#613b00",
+                        "outline": "#a08e7a",
+                        "tertiary-container": "#1abdff",
+                        "surface-dim": "#081425",
+                        "on-tertiary-container": "#004966",
+                        "on-secondary-fixed": "#181c24",
+                        "on-error-container": "#ffdad6",
+                        "on-surface": "#d8e3fb",
+                        "on-tertiary": "#00344a",
+                        "tertiary-fixed": "#c5e7ff",
+                        "on-primary": "#472a00",
+                        "on-secondary": "#2c3039",
+                        "background": "#081425",
+                        "secondary-fixed": "#dfe2ee",
+                        "on-primary-fixed": "#2a1700",
+                        "primary-fixed": "#ffddb8",
+                        "surface-bright": "#2f3a4c",
+                        "inverse-primary": "#855300",
+                        "surface-container-low": "#111c2d",
+                        "secondary-fixed-dim": "#c3c6d2",
+                        "surface-container": "#152031",
+                        "on-background": "#d8e3fb",
+                        "outline-variant": "#534434",
+                        "error-container": "#93000a",
+                        "primary": "#ffc174",
+                        "on-surface-variant": "#d8c3ad",
+                        "error": "#ffb4ab",
+                        "on-secondary-fixed-variant": "#434750",
+                        "inverse-on-surface": "#263143",
+                        "on-secondary-container": "#b5b8c3",
+                        "surface-container-high": "#1f2a3c",
+                        "on-primary-fixed-variant": "#653e00",
+                        "surface-variant": "#2a3548",
+                        "primary-container": "#f59e0b",
+                        "tertiary-fixed-dim": "#7fd0ff",
+                        "on-tertiary-fixed-variant": "#004c6a",
+                        "secondary-container": "#454953",
+                        "primary-fixed-dim": "#ffb95f",
+                        "tertiary": "#8fd5ff",
+                        "surface-tint": "#ffb95f",
+                        "on-tertiary-fixed": "#001e2d",
+                        "surface-container-lowest": "#040e1f",
+                        "inverse-surface": "#d8e3fb",
+                        "secondary": "#c3c6d2",
+                        "on-error": "#690005",
+                        "surface-container-highest": "#2a3548"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin_mobile": "16px",
+                        "unit": "8px",
+                        "stack_sm": "8px",
+                        "container_max_width": "1152px",
+                        "stack_md": "24px",
+                        "gutter": "24px",
+                        "section_gap": "80px",
+                        "stack_lg": "48px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Geist", "sans-serif"],
+                        "display-lg": ["Geist", "sans-serif"],
+                        "headline-lg": ["Geist", "sans-serif"],
+                        "status-code": ["JetBrains Mono", "monospace"],
+                        "body-lg": ["Geist", "sans-serif"],
+                        "body-md": ["Geist", "sans-serif"],
+                        "meta-label": ["JetBrains Mono", "monospace"],
+                        "headline-md": ["Geist", "sans-serif"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["28px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "status-code": ["14px", { "lineHeight": "1.2", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "meta-label": ["12px", { "lineHeight": "1.4", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: #0B0F17;
+            color: #d8e3fb;
+        }
+        
+        /* Typography Scale Utilities based on config */
+        .font-headline-lg-mobile { font-family: 'Geist', sans-serif; }
+        .text-headline-lg-mobile { font-size: 28px; line-height: 1.2; font-weight: 600; }
+        
+        .font-display-lg { font-family: 'Geist', sans-serif; }
+        .text-display-lg { font-size: 48px; line-height: 1.1; letter-spacing: -0.02em; font-weight: 700; }
+        
+        .font-headline-lg { font-family: 'Geist', sans-serif; }
+        .text-headline-lg { font-size: 32px; line-height: 1.2; letter-spacing: -0.01em; font-weight: 600; }
+        
+        .font-status-code { font-family: 'JetBrains Mono', monospace; }
+        .text-status-code { font-size: 14px; line-height: 1.2; font-weight: 400; }
+        
+        .font-body-lg { font-family: 'Geist', sans-serif; }
+        .text-body-lg { font-size: 18px; line-height: 1.6; font-weight: 400; }
+        
+        .font-body-md { font-family: 'Geist', sans-serif; }
+        .text-body-md { font-size: 16px; line-height: 1.6; font-weight: 400; }
+        
+        .font-meta-label { font-family: 'JetBrains Mono', monospace; }
+        .text-meta-label { font-size: 12px; line-height: 1.4; letter-spacing: 0.05em; font-weight: 500; }
+        
+        .font-headline-md { font-family: 'Geist', sans-serif; }
+        .text-headline-md { font-size: 24px; line-height: 1.3; font-weight: 600; }
+
+        /* Custom Styles for this design */
+        .gradient-text-amber-violet {
+            background: linear-gradient(90deg, #F59E0B 0%, #8B5CF6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .motif-wordmark {
+            position: absolute;
+            font-size: 20vw;
+            font-weight: 900;
+            color: rgba(255, 255, 255, 0.06);
+            z-index: 0;
+            pointer-events: none;
+            white-space: nowrap;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-family: 'Geist', sans-serif;
+            letter-spacing: -0.05em;
+        }
+
+        .hard-shadow {
+            box-shadow: 8px 8px 0px rgba(0,0,0,1);
+        }
+
+        .hard-shadow-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 10px 10px 0px rgba(0,0,0,1);
+        }
+
+        .btn-press:active {
+            transform: translateY(2px);
+            box-shadow: 2px 2px 0px rgba(0,0,0,1);
+        }
+
+        /* Drift Animation */
+        @keyframes drift {
+            0% { transform: translate(0, 0); }
+            50% { transform: translate(10px, -15px); }
+            100% { transform: translate(0, 0); }
+        }
+        .animate-drift {
+            animation: drift 10s ease-in-out infinite;
+        }
+        .animate-drift-slow {
+            animation: drift 15s ease-in-out infinite reverse;
+        }
+
+        /* Marquee Animation */
+        .marquee-container {
+            overflow: hidden;
+            white-space: nowrap;
+            position: relative;
+        }
+        .marquee-content {
+            display: inline-block;
+            animation: marquee 30s linear infinite;
+        }
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .card-top-border-amber { border-top: 3px solid #F59E0B; }
+        .card-top-border-violet { border-top: 3px solid #8B5CF6; }
+        .card-top-border-cyan { border-top: 3px solid #06b6d4; }
+        .card-top-border-green { border-top: 3px solid #10b981; }
+
+    </style>
+</head>
+<body class="bg-surface text-on-surface antialiased min-h-screen relative overflow-x-hidden selection:bg-primary selection:text-on-primary font-body-md text-body-md">
+<!-- Top Navigation (Generated from JSON) -->
+<header class="bg-surface/80 dark:bg-surface/80 backdrop-blur-md sticky top-0 full-width border-b border-outline-variant dark:border-outline-variant shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] z-50">
+<div class="flex justify-between items-center w-full px-gutter max-w-container_max_width mx-auto h-16">
+<div class="flex items-center gap-4">
+<span class="font-status-code text-body-lg font-bold text-primary dark:text-primary tracking-tighter" id="brand-logo" style="cursor: pointer;">ALOYSIUS_CLUBS_v1.0</span>
+</div>
+<nav class="hidden md:flex gap-6 items-center font-status-code text-status-code">
+<a class="text-primary dark:text-primary border-b-2 border-primary pb-1 font-status-code text-status-code" href="#">Directory</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant hover:text-on-surface transition-colors font-status-code text-status-code hover:-translate-y-0.5 hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] transition-all duration-200" href="#">Events</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant hover:text-on-surface transition-colors font-status-code text-status-code hover:-translate-y-0.5 hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] transition-all duration-200" href="#">Archive</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant hover:text-on-surface transition-colors font-status-code text-status-code hover:-translate-y-0.5 hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] transition-all duration-200" href="#">Portal</a>
+</nav>
+<div class="flex items-center gap-4 text-primary dark:text-primary">
+<button class="hover:-translate-y-0.5 hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] transition-all duration-200 flex items-center justify-center p-2 rounded-sm border border-transparent hover:border-outline-variant">
+<span class="material-symbols-outlined">terminal</span>
+</button>
+<button class="hover:-translate-y-0.5 hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] transition-all duration-200 flex items-center justify-center p-2 rounded-sm border border-transparent hover:border-outline-variant">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="relative z-10 w-full flex flex-col items-center justify-start pb-section_gap">
+<!-- Background Motif -->
+<div class="fixed inset-0 pointer-events-none overflow-hidden z-0 flex items-center justify-center">
+<div class="motif-wordmark">CLUBS</div>
+</div>
+<!-- Hero Section -->
+<section class="relative w-full max-w-container_max_width px-margin_mobile md:px-gutter pt-32 pb-24 mx-auto flex flex-col md:flex-row items-center justify-between gap-stack_lg z-10">
+<div class="flex-1 flex flex-col items-start gap-stack_md relative z-20">
+<div class="inline-flex items-center gap-2 border border-outline px-3 py-1 bg-surface-container-low/50 backdrop-blur-sm rounded-sm mb-4">
+<div class="w-2 h-2 rounded-full bg-primary animate-pulse"></div>
+<span class="font-meta-label text-meta-label text-on-surface-variant uppercase">[SYSTEM_OK] REGISTRY ACTIVE</span>
+</div>
+<h1 class="font-display-lg text-display-lg md:text-[72px] leading-tight max-w-2xl text-on-surface">
+                    Find your <br class="hidden md:block"/>
+<span class="gradient-text-amber-violet block mt-2">club</span> 
+                    at St Aloysius.
+                </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl mt-4">
+                    Access the official registry of student organizations. Connect with peers, develop technical skills, and manage your campus involvement through this portal.
+                </p>
+<div class="flex flex-wrap gap-4 mt-8">
+<button class="bg-[#F59E0B] text-[#081425] font-status-code text-status-code px-6 py-3 border-none hard-shadow hard-shadow-hover btn-press transition-all flex items-center gap-2 font-bold uppercase tracking-wide">
+<span class="material-symbols-outlined text-[18px]">search</span>
+                        Browse Directory
+                    </button>
+<button class="bg-transparent text-on-surface border border-on-surface font-status-code text-status-code px-6 py-3 hard-shadow hard-shadow-hover btn-press transition-all flex items-center gap-2 uppercase tracking-wide">
+                        View Calendar
+                    </button>
+</div>
+</div>
+<!-- Floating Logos Area -->
+<div class="flex-1 relative w-full h-[400px] hidden md:block z-10 perspective-1000">
+<!-- Logo 1 -->
+<div class="absolute top-10 right-20 w-32 h-32 bg-surface-container-highest border-t-3 border-[#F59E0B] rounded-sm hard-shadow flex items-center justify-center animate-drift p-4">
+<img class="w-full h-full object-contain filter grayscale hover:grayscale-0 transition-all duration-300" data-alt="Minimalist technical logo design for a robotics club. The logo features a stylized geometric gear and circuit pattern in monochrome silver and bright amber accents, set against a deep dark background. The style is sharp, precise, and modern, reflecting an engineering aesthetic with hard edges and high contrast." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAl8PcAsJBSfAuKBSxUYNR8TRexKTfQSoLa4TODtpkxtMCWQo_SwiCQExTtkfqrkJHGyO1ujCIbpmO78W-9sk-jGTuJWA0bHjCiIFSLNGoZJj7zuu3rfKclPiJSFQ01zbur7ZqNFFu75F63SQWPj4XX4w4l5uBEUO_MjpSrvsnRsCelkR7OqP84g53J0xn_lIiHNhHfhCoFrdTEXL0FT15lKD2iY6oFMtRaFgsZ9me_1u4TNXDxaFWavQ"/>
+</div>
+<!-- Logo 2 -->
+<div class="absolute top-48 right-60 w-24 h-24 bg-surface-container-highest border-t-3 border-[#8B5CF6] rounded-sm hard-shadow flex items-center justify-center animate-drift-slow p-3" style="animation-delay: -2s;">
+<img class="w-full h-full object-contain filter grayscale hover:grayscale-0 transition-all duration-300" data-alt="Abstract minimalist logo for an arts or theatre club. The design incorporates elegant, sweeping geometric curves forming abstract masks, rendered in deep purple and soft white. The background is a stark dark slate. Lighting is dramatic and high-contrast, emphasizing the sleek, modern editorial feel of a high-end cultural organization." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJD3PA89IpqcZAG1EdGU3zqzV-t4VJ_nlIFXKdu9y08jv_RiSJTmmbi5k6nP_VnvFsEW0AYm3v0dtq-8uOvCrNFvv3Lo2D2A_p72gyTiyP2-Mf3i1LrncEXhjqc721FCQ8_QJHLYDIJr-C11f9R7waCsokltY8gCdbOaO1w16a1AmdZOU1FzB6X3dj1d03ULt1qn9i5igCZS1iGv4NEzsElo9CUuJDglXJCd6zpXj-S4a8CpHKIn3R1g"/>
+</div>
+<!-- Logo 3 -->
+<div class="absolute bottom-10 right-10 w-40 h-40 bg-surface-container-highest border-t-3 border-[#06b6d4] rounded-sm hard-shadow flex items-center justify-center animate-drift p-5" style="animation-delay: -5s;">
+<img class="w-full h-full object-contain filter grayscale hover:grayscale-0 transition-all duration-300" data-alt="Sleek, futuristic logo for a computer science or coding club. The design features a stylized bracket and terminal cursor motif built from sharp lines, glowing in a subtle cyan hue against a pitch-black background. The overall aesthetic is developer-centric, stark, minimal, and highly professional." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAxa0Mr3gAjBf1kL1jmvVvtNXdxqELuyCph5XMnwb0jMY86JOczGuGnuVQqzCA_D9dStgumwZWd32psGqqin_2vmS_IIUuXlEXUUlHeNXPXCuzvSosvFl3hR2ecEVBd5xHjr0o9MGf7KB0rqkS6v4OQzbMHe9Hqo6ShoRrDsIY9sZ7RjdxewQNYpwU-mdvFHlmY4cAGCJqlzJhSYlZDRSPWkXpXoW1fMfWH7wj274Y7MAKg16mXqbh8IQ"/>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer (Generated from JSON) -->
+<footer class="bg-surface-container-lowest dark:bg-surface-container-lowest full-width py-stack_lg border-t-4 border-primary dark:border-primary relative z-50 mt-auto">
+<div class="max-w-container_max_width mx-auto px-gutter grid grid-cols-1 md:grid-cols-2 gap-stack_md items-center">
+<div>
+<span class="font-headline-md text-headline-md text-on-surface dark:text-on-surface">ALOYSIUS_CLUBS_v1.0</span>
+<p class="font-status-code text-meta-label uppercase tracking-widest text-on-surface-variant mt-2">
+                    © 2024 ST ALOYSIUS SCHOOL OF ENGINEERING. ALL RIGHTS RESERVED. [SECURITY_LEVEL: HIGH]
+                </p>
+</div>
+<nav class="flex flex-wrap gap-4 md:justify-end">
+<a class="font-status-code text-meta-label uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors transition-opacity duration-300" href="#">Academic Integrity</a>
+<a class="font-status-code text-meta-label uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors transition-opacity duration-300" href="#">Privacy Policy</a>
+<a class="font-status-code text-meta-label uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors transition-opacity duration-300" href="#">Technical Support</a>
+<a class="font-status-code text-meta-label uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors transition-opacity duration-300" href="#">University Home</a>
+</nav>
+</div>
+</footer>
+<script>
+        // Admin Mode Logic
+        let clickCount = 0;
+        const brandLogo = document.getElementById('brand-logo');
+        const adminSection = document.getElementById('admin-section');
+        const directorySection = document.getElementById('directory-section');
+
+        function enableAdminMode() {
+            if (adminSection.classList.contains('hidden')) {
+                adminSection.classList.remove('hidden');
+                // Optional: Scroll to admin section
+                adminSection.scrollIntoView({ behavior: 'smooth' });
+                console.log("[ADMIN_SYS] Access Granted.");
+            }
+        }
+
+        // 1. Click trigger
+        brandLogo.addEventListener('click', () => {
+            clickCount++;
+            if (clickCount === 5) {
+                enableAdminMode();
+                clickCount = 0; // Reset
+            }
+            // Reset count if they stop clicking
+            setTimeout(() => { clickCount = 0; }, 2000);
+        });
+
+        // 2. Keyboard shortcut (Ctrl+Shift+A)
+        document.addEventListener('keydown', (e) => {
+            if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'a') {
+                e.preventDefault();
+                enableAdminMode();
+            }
+        });
+
+        // 3. Hash trigger
+        window.addEventListener('hashchange', () => {
+            if (window.location.hash === '#admin') {
+                enableAdminMode();
+            }
+        });
+        
+        // Check on load
+        if (window.location.hash === '#admin') {
+            enableAdminMode();
+        }
+
+    </script>
+</body></html>

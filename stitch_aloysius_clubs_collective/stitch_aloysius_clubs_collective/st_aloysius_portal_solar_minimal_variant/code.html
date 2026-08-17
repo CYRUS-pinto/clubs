@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>St Aloysius Clubs Portal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<!-- Alpine.js for State Management -->
+<script defer="" src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface": "#F5F5F4",
+                        "on-primary-container": "#431c00",
+                        "outline": "#d6d3d1",
+                        "tertiary-container": "#fed7aa",
+                        "surface-dim": "#e7e5e4",
+                        "on-tertiary-container": "#431c00",
+                        "on-secondary-fixed": "#1c1917",
+                        "on-error-container": "#410002",
+                        "on-surface": "#1c1917",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-fixed": "#ffedd5",
+                        "on-primary": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "background": "#F5F5F4",
+                        "secondary-fixed": "#e7e5e4",
+                        "on-primary-fixed": "#431c00",
+                        "primary-fixed": "#ffedd5",
+                        "surface-bright": "#fafaf9",
+                        "inverse-primary": "#fdba74",
+                        "surface-container-low": "#f5f5f4",
+                        "secondary-fixed-dim": "#d6d3d1",
+                        "surface-container": "#e7e5e4",
+                        "on-background": "#1c1917",
+                        "outline-variant": "#d6d3d1",
+                        "error-container": "#ffdad6",
+                        "primary": "#f97316",
+                        "on-surface-variant": "#57534e",
+                        "error": "#ba1a1a",
+                        "on-secondary-fixed-variant": "#44403c",
+                        "inverse-on-surface": "#f5f5f4",
+                        "on-secondary-container": "#1c1917",
+                        "surface-container-high": "#d6d3d1",
+                        "on-primary-fixed-variant": "#7c2d12",
+                        "surface-variant": "#e7e5e4",
+                        "primary-container": "#fed7aa",
+                        "tertiary-fixed-dim": "#fed7aa",
+                        "on-tertiary-fixed-variant": "#7c2d12",
+                        "secondary-container": "#d6d3d1",
+                        "primary-fixed-dim": "#fed7aa",
+                        "tertiary": "#ea580c",
+                        "surface-tint": "#f97316",
+                        "on-tertiary-fixed": "#431c00",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-surface": "#292524",
+                        "secondary": "#78716c",
+                        "on-error": "#ffffff",
+                        "surface-container-highest": "#d6d3d1"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0",
+                        "lg": "0",
+                        "xl": "0",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin_mobile": "24px",
+                        "unit": "8px",
+                        "stack_sm": "8px",
+                        "container_max_width": "1280px",
+                        "stack_md": "32px",
+                        "gutter": "48px",
+                        "section_gap": "120px",
+                        "stack_lg": "64px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Geist", "sans-serif"],
+                        "display-lg": ["Geist", "sans-serif"],
+                        "headline-lg": ["Geist", "sans-serif"],
+                        "status-code": ["JetBrains Mono", "monospace"],
+                        "body-lg": ["Geist", "sans-serif"],
+                        "body-md": ["Geist", "sans-serif"],
+                        "meta-label": ["JetBrains Mono", "monospace"],
+                        "headline-md": ["Geist", "sans-serif"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["32px", { "lineHeight": "1.2", "fontWeight": "400" }],
+                        "display-lg": ["64px", { "lineHeight": "1.05", "letterSpacing": "-0.03em", "fontWeight": "400" }],
+                        "headline-lg": ["40px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "400" }],
+                        "status-code": ["13px", { "lineHeight": "1.4", "fontWeight": "400" }],
+                        "body-lg": ["20px", { "lineHeight": "1.7", "fontWeight": "300" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "300" }],
+                        "meta-label": ["11px", { "lineHeight": "1.4", "letterSpacing": "0.1em", "fontWeight": "500" }],
+                        "headline-md": ["28px", { "lineHeight": "1.2", "fontWeight": "400", "letterSpacing": "-0.01em" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: #F5F5F4;
+            color: #1C1917;
+        }
+        
+        /* Typography Scale Utilities based on config */
+        .font-headline-lg-mobile { font-family: 'Geist', sans-serif; }
+        .text-headline-lg-mobile { font-size: 32px; line-height: 1.2; font-weight: 400; }
+        
+        .font-display-lg { font-family: 'Geist', sans-serif; }
+        .text-display-lg { font-size: 64px; line-height: 1.05; letter-spacing: -0.03em; font-weight: 400; }
+        
+        .font-headline-lg { font-family: 'Geist', sans-serif; }
+        .text-headline-lg { font-size: 40px; line-height: 1.1; letter-spacing: -0.02em; font-weight: 400; }
+        
+        .font-status-code { font-family: 'JetBrains Mono', monospace; }
+        .text-status-code { font-size: 13px; line-height: 1.4; font-weight: 400; }
+        
+        .font-body-lg { font-family: 'Geist', sans-serif; }
+        .text-body-lg { font-size: 20px; line-height: 1.7; font-weight: 300; }
+        
+        .font-body-md { font-family: 'Geist', sans-serif; }
+        .text-body-md { font-size: 16px; line-height: 1.6; font-weight: 300; }
+        
+        .font-meta-label { font-family: 'JetBrains Mono', monospace; }
+        .text-meta-label { font-size: 11px; line-height: 1.4; letter-spacing: 0.1em; font-weight: 500; }
+        
+        .font-headline-md { font-family: 'Geist', sans-serif; }
+        .text-headline-md { font-size: 28px; line-height: 1.2; font-weight: 400; }
+
+        /* Custom Styles for this design */
+        .gradient-text-solar {
+            background: linear-gradient(135deg, #F97316 0%, #fb923c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .motif-wordmark {
+            position: fixed;
+            font-size: 28vw;
+            font-weight: 700;
+            color: rgba(28, 25, 23, 0.02);
+            z-index: 0;
+            pointer-events: none;
+            white-space: nowrap;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-family: 'Geist', sans-serif;
+            letter-spacing: -0.05em;
+        }
+
+        .diffusion-shadow {
+            box-shadow: 0 20px 40px -10px rgba(28, 25, 23, 0.05),
+                        0 10px 20px -5px rgba(28, 25, 23, 0.02),
+                        0 2px 5px rgba(28, 25, 23, 0.01);
+        }
+
+        .diffusion-shadow-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 30px 60px -15px rgba(28, 25, 23, 0.08),
+                        0 15px 30px -10px rgba(28, 25, 23, 0.04),
+                        0 4px 10px rgba(28, 25, 23, 0.02);
+        }
+
+        .btn-press:active {
+            transform: translateY(1px);
+            box-shadow: 0 5px 10px rgba(28, 25, 23, 0.05);
+        }
+
+        /* Drift Animation */
+        @keyframes drift {
+            0% { transform: translate(0, 0); }
+            50% { transform: translate(15px, -20px); }
+            100% { transform: translate(0, 0); }
+        }
+        .animate-drift {
+            animation: drift 12s ease-in-out infinite;
+        }
+        .animate-drift-slow {
+            animation: drift 18s ease-in-out infinite reverse;
+        }
+        
+        @keyframes fade-up {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-up {
+            animation: fade-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Marquee Animation */
+        .marquee-container {
+            overflow: hidden;
+            white-space: nowrap;
+            position: relative;
+        }
+        .marquee-content {
+            display: inline-flex;
+            animation: marquee 30s linear infinite;
+        }
+        .marquee-container:hover .marquee-content {
+            animation-play-state: paused;
+        }
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .card-top-border-amber { border-top: 1px solid #1c1917; }
+        .card-top-border-violet { border-top: 1px solid #1c1917; }
+        .card-top-border-cyan { border-top: 1px solid #1c1917; }
+        .card-top-border-green { border-top: 1px solid #1c1917; }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F5F5F4; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d6d3d1; 
+            border-radius: 0;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #a8a29e; 
+        }
+        
+        [x-cloak] { display: none !important; }
+
+        /* Asymmetrical Layout Classes */
+        @media (min-width: 768px) {
+            .stagger-1 { margin-top: 0; }
+            .stagger-2 { margin-top: 4rem; }
+            .stagger-3 { margin-top: 8rem; }
+        }
+        @media (min-width: 1024px) {
+            .stagger-lg-1 { margin-top: 0; }
+            .stagger-lg-2 { margin-top: 6rem; }
+            .stagger-lg-3 { margin-top: 3rem; }
+        }
+
+    </style>
+</head>
+<body @keydown.window="handleKeydown($event)" class="bg-surface text-on-surface antialiased min-h-screen relative overflow-x-hidden selection:bg-primary selection:text-white font-body-md text-body-md" x-data="clubsApp()" x-init="initApp()">
+<!-- Background Motif -->
+<div class="fixed inset-0 pointer-events-none overflow-hidden z-0 flex items-center justify-center">
+<div class="motif-wordmark">CLUBS</div>
+</div>
+<!-- Top Navigation -->
+<header class="bg-surface/90 backdrop-blur-md sticky top-0 full-width border-b border-outline-variant/30 z-50">
+<div class="flex justify-between items-center w-full px-gutter max-w-container_max_width mx-auto h-20">
+<div class="flex items-center gap-4">
+<span @click="handleLogoClick()" class="font-display-lg text-2xl text-on-surface tracking-tight select-none hover:text-primary transition-colors" id="brand-logo" style="cursor: pointer;">Aloysius Clubs</span>
+<span class="bg-primary text-white text-[10px] font-bold px-2 py-0.5 uppercase tracking-wider ml-2" x-cloak="" x-show="isAdmin">Admin</span>
+</div>
+<nav class="hidden md:flex gap-8 items-center font-meta-label text-meta-label uppercase tracking-widest">
+<a class="text-primary border-b border-primary pb-1" href="#">Directory</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors duration-300" href="#">Events</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors duration-300" href="#">Archive</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors duration-300" href="#">Portal</a>
+<a @click.prevent="document.getElementById('analytics-section').scrollIntoView({behavior: 'smooth'})" class="text-primary hover:text-primary/80 transition-colors duration-300" href="#" x-cloak="" x-show="isAdmin">Analytics</a>
+</nav>
+<div class="flex items-center gap-6 text-on-surface">
+<button @click="showAddClubModal = true" class="bg-primary text-white font-meta-label text-[11px] px-4 py-2 hover:bg-primary/90 transition-all duration-300 uppercase tracking-widest" x-cloak="" x-show="isAdmin">
+                    + Add Club
+                </button>
+<button class="hover:text-primary transition-colors duration-300 flex items-center justify-center">
+<span class="material-symbols-outlined font-light">terminal</span>
+</button>
+<button class="hover:text-primary transition-colors duration-300 flex items-center justify-center">
+<span class="material-symbols-outlined font-light">account_circle</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="relative z-10 w-full flex flex-col items-center justify-start pb-section_gap">
+<!-- Hero Section -->
+<section class="relative w-full max-w-container_max_width px-margin_mobile md:px-gutter pt-32 pb-32 mx-auto flex flex-col md:flex-row items-center justify-between gap-stack_lg z-10">
+<div class="flex-1 flex flex-col items-start gap-stack_md relative z-20">
+<div class="inline-flex items-center gap-3 mb-8">
+<div class="w-1.5 h-1.5 rounded-full bg-primary"></div>
+<span class="font-meta-label text-meta-label text-on-surface-variant uppercase tracking-widest">Registry Active</span>
+<span class="font-meta-label text-meta-label text-primary ml-4 border-l border-outline-variant pl-4" x-cloak="" x-show="isAdmin">
+                        Total Clicks: <span x-text="getTotalClicks()"></span>
+</span>
+</div>
+<h1 class="font-display-lg text-display-lg md:text-[88px] leading-none max-w-3xl text-on-surface mb-6">
+                    Find your <br class="hidden md:block"/>
+<span class="gradient-text-solar italic pr-4">club</span> 
+                    at St Aloysius.
+                </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl mb-10">
+                    Access the official registry of student organizations. Connect with peers, develop technical skills, and manage your campus involvement.
+                </p>
+<div class="flex flex-wrap gap-6">
+<button @click="document.getElementById('directory-section').scrollIntoView({behavior: 'smooth'})" class="bg-on-surface text-surface font-meta-label text-meta-label px-8 py-4 border border-on-surface hover:bg-surface hover:text-on-surface transition-all duration-300 flex items-center gap-3 uppercase tracking-widest">
+                        Browse Directory
+                    </button>
+<button class="bg-transparent text-on-surface border border-outline-variant font-meta-label text-meta-label px-8 py-4 hover:border-on-surface transition-all duration-300 flex items-center gap-3 uppercase tracking-widest" x-show="!isAdmin">
+                        View Calendar
+                    </button>
+<button @click="document.getElementById('analytics-section').scrollIntoView({behavior: 'smooth'})" class="bg-transparent text-primary border border-primary font-meta-label text-meta-label px-8 py-4 hover:bg-primary/5 transition-all duration-300 flex items-center gap-3 uppercase tracking-widest" x-cloak="" x-show="isAdmin">
+                        Show Analytics
+                    </button>
+</div>
+</div>
+<!-- Floating Logos Area -->
+<div class="flex-1 relative w-full h-[500px] hidden lg:block z-10">
+<!-- Logo 1 -->
+<div class="absolute top-0 right-24 w-48 h-48 bg-white diffusion-shadow flex items-center justify-center animate-drift p-6 z-30">
+<img class="w-full h-full object-contain filter grayscale hover:grayscale-0 transition-all duration-500 opacity-80" data-alt="Minimalist technical logo design for a robotics club." src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg"/>
+</div>
+<!-- Logo 2 -->
+<div class="absolute top-56 right-64 w-32 h-32 bg-white diffusion-shadow flex items-center justify-center animate-drift-slow p-4 z-20" style="animation-delay: -2s;">
+<img class="w-full h-full object-contain filter grayscale hover:grayscale-0 transition-all duration-500 opacity-80" data-alt="Abstract minimalist logo for an arts or theatre club." src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg"/>
+</div>
+<!-- Logo 3 -->
+<div class="absolute bottom-16 right-8 w-56 h-56 bg-white diffusion-shadow flex items-center justify-center animate-drift p-8 z-10" style="animation-delay: -5s;">
+<img class="w-full h-full object-contain filter grayscale hover:grayscale-0 transition-all duration-500 opacity-80" data-alt="Sleek, futuristic logo for a computer science or coding club." src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg"/>
+</div>
+</div>
+</section>
+<!-- Directory Section 01 -->
+<section class="relative w-full max-w-container_max_width px-margin_mobile md:px-gutter py-24 mx-auto z-10" id="directory-section">
+<div class="mb-20 border-b border-outline-variant/50 pb-8 flex justify-between items-end">
+<div>
+<span class="font-meta-label text-meta-label text-primary uppercase tracking-widest mb-4 block">01 / Organizations</span>
+<h2 class="font-display-lg text-5xl text-on-surface">Active Clubs</h2>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-12">
+<template :key="club.id" x-for="(club, index) in clubs">
+<div :class="`stagger-${(index % 2) + 1} stagger-lg-${(index % 3) + 1}`" :style="`animation-delay: ${index * 150}ms`" class="bg-white p-10 diffusion-shadow diffusion-shadow-hover transition-all duration-500 flex flex-col h-[420px] relative animate-fade-up opacity-0 border border-outline-variant/20" style="animation-fill-mode: forwards;">
+<div class="absolute top-6 right-6" x-cloak="" x-show="isAdmin &amp;&amp; clicks[club.id] &gt; 0">
+<span class="font-meta-label text-[10px] text-primary px-2 py-1 border border-primary/20 tracking-widest" x-text="clicks[club.id] + ' CLICKS'"></span>
+</div>
+<div class="w-12 h-12 bg-surface flex items-center justify-center mb-8 border border-outline-variant/30">
+<span class="material-symbols-outlined font-light text-2xl text-on-surface" x-text="club.icon"></span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-4" x-text="club.name"></h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-8 flex-grow" x-text="club.description"></p>
+<div class="flex justify-between items-center mt-auto pt-6 border-t border-outline-variant/30">
+<span class="font-meta-label text-meta-label text-on-surface-variant uppercase tracking-widest" x-text="club.category"></span>
+<button @click="trackClick(club.id)" class="text-on-surface hover:text-primary transition-colors font-meta-label text-meta-label uppercase tracking-widest flex items-center gap-2 group">
+                            Visit <span class="material-symbols-outlined font-light text-[18px] group-hover:translate-x-2 transition-transform duration-300">arrow_right_alt</span>
+</button>
+</div>
+</div>
+</template>
+</div>
+</section>
+<!-- Analytics Section 02 -->
+<section class="relative w-full max-w-container_max_width px-margin_mobile md:px-gutter py-24 mx-auto z-10 bg-white border border-outline-variant/30 my-20 diffusion-shadow" id="analytics-section" x-cloak="" x-show="isAdmin">
+<div class="p-12 border-b border-outline-variant/30">
+<span class="font-meta-label text-meta-label text-primary uppercase tracking-widest block mb-4">02 / Admin</span>
+<h2 class="font-display-lg text-5xl text-on-surface">Analytics</h2>
+<p class="font-body-md text-on-surface-variant mt-4 max-w-2xl">Overview of registry engagement and traffic.</p>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-0 border-b border-outline-variant/30">
+<div class="p-12 border-r border-b md:border-b-0 border-outline-variant/30">
+<span class="font-meta-label text-meta-label text-on-surface-variant uppercase tracking-widest block mb-4">Total Clicks</span>
+<p class="font-display-lg text-6xl text-on-surface" x-text="getTotalClicks()"></p>
+</div>
+<div class="p-12 border-b md:border-b-0 md:border-r border-outline-variant/30">
+<span class="font-meta-label text-meta-label text-on-surface-variant uppercase tracking-widest block mb-4">Active Clubs</span>
+<p class="font-display-lg text-6xl text-on-surface" x-text="clubs.length"></p>
+</div>
+<div class="p-12 border-r border-outline-variant/30">
+<span class="font-meta-label text-meta-label text-on-surface-variant uppercase tracking-widest block mb-4">Categories</span>
+<p class="font-display-lg text-6xl text-on-surface">6</p>
+</div>
+<div class="p-12">
+<span class="font-meta-label text-meta-label text-on-surface-variant uppercase tracking-widest block mb-4">Top Club</span>
+<p class="font-headline-md text-2xl text-on-surface truncate" x-text="getTopClub()"></p>
+</div>
+</div>
+<div class="w-full">
+<div class="p-8 border-b border-outline-variant/30 bg-surface/50 grid grid-cols-12 gap-6 font-meta-label text-meta-label text-on-surface-variant uppercase tracking-widest">
+<div class="col-span-6 md:col-span-5">Organization</div>
+<div class="col-span-2 text-right">Traffic</div>
+<div class="col-span-4 hidden md:block">Volume</div>
+</div>
+<template :key="club.id" x-for="club in [...clubs].sort((a,b) =&gt; (clicks[b.id]||0) - (clicks[a.id]||0))">
+<div class="p-8 border-b border-outline-variant/20 grid grid-cols-12 gap-6 items-center hover:bg-surface/30 transition-colors">
+<div class="col-span-6 md:col-span-5 font-body-lg text-on-surface" x-text="club.name"></div>
+<div class="col-span-2 text-right font-status-code text-on-surface" x-text="clicks[club.id] || 0"></div>
+<div class="col-span-4 hidden md:flex items-center">
+<div class="w-full h-1 bg-surface-variant overflow-hidden">
+<div :style="`width: ${getTotalClicks() &gt; 0 ? ((clicks[club.id]||0) / getTotalClicks() * 100) : 0}%`" class="h-full bg-primary transition-all duration-1000 ease-out"></div>
+</div>
+</div>
+</div>
+</template>
+</div>
+</section>
+</main>
+<!-- Add Club Modal -->
+<div class="fixed inset-0 z-[100] flex items-center justify-center bg-surface/90 backdrop-blur-sm p-4" x-cloak="" x-show="showAddClubModal">
+<div @click.away="showAddClubModal = false" class="bg-white border border-outline-variant/30 w-full max-w-3xl diffusion-shadow flex flex-col md:flex-row overflow-hidden">
+<div class="p-12 flex-1 border-b md:border-b-0 md:border-r border-outline-variant/30">
+<div class="flex justify-between items-center mb-10">
+<h3 class="font-display-lg text-4xl text-on-surface">New Entry</h3>
+<button @click="showAddClubModal = false" class="text-on-surface-variant hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined font-light text-3xl">close</span>
+</button>
+</div>
+<form class="space-y-6">
+<div>
+<label class="block font-meta-label text-meta-label text-on-surface-variant mb-2 uppercase tracking-widest">Club Name</label>
+<input class="w-full bg-surface border-b border-outline-variant px-0 py-3 text-on-surface font-body-md focus:border-primary focus:ring-0 outline-none transition-all bg-transparent" placeholder="e.g. Cyber Security" type="text"/>
+</div>
+<div>
+<label class="block font-meta-label text-meta-label text-on-surface-variant mb-2 uppercase tracking-widest">Category</label>
+<select class="w-full bg-surface border-b border-outline-variant px-0 py-3 text-on-surface font-body-md focus:border-primary focus:ring-0 outline-none transition-all bg-transparent">
+<option>Technology</option>
+<option>Arts</option>
+<option>Engineering</option>
+<option>Science</option>
+</select>
+</div>
+<div>
+<label class="block font-meta-label text-meta-label text-on-surface-variant mb-2 uppercase tracking-widest">Description</label>
+<textarea class="w-full bg-surface border-b border-outline-variant px-0 py-3 text-on-surface font-body-md focus:border-primary focus:ring-0 outline-none transition-all h-24 resize-none bg-transparent" placeholder="Brief description of activities..."></textarea>
+</div>
+<div class="pt-8">
+<button class="w-full bg-on-surface text-surface font-meta-label px-6 py-4 hover:bg-on-surface/90 transition-colors uppercase tracking-widest border border-on-surface" type="button">
+                                Submit Registry Entry
+                            </button>
+</div>
+</form>
+</div>
+<div class="p-12 bg-surface/50 w-full md:w-80 flex flex-col justify-center items-center">
+<span class="font-meta-label text-meta-label text-on-surface-variant mb-8 uppercase tracking-widest text-center w-full border-b border-outline-variant/30 pb-4">Live Preview</span>
+<div class="w-full bg-white p-8 border border-outline-variant/20 diffusion-shadow opacity-90 pointer-events-none">
+<div class="w-10 h-10 bg-surface flex items-center justify-center mb-6">
+<span class="material-symbols-outlined font-light text-on-surface">category</span>
+</div>
+<h4 class="font-headline-md text-xl text-on-surface mb-2">Club Name</h4>
+<p class="font-body-md text-sm text-on-surface-variant mb-6 line-clamp-2">Description will appear here...</p>
+<span class="font-meta-label text-[10px] text-on-surface-variant uppercase tracking-widest">Category</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Toast Notification -->
+<div class="fixed bottom-10 right-10 z-[110] transition-all duration-500 transform" x-cloak="" x-show="toast.show" x-transition:enter="transition ease-out duration-500" x-transition:enter-end="opacity-100 translate-y-0" x-transition:enter-start="opacity-0 translate-y-10" x-transition:leave="transition ease-in duration-300" x-transition:leave-end="opacity-0 translate-y-10" x-transition:leave-start="opacity-100 translate-y-0">
+<div class="bg-on-surface text-surface px-6 py-4 font-meta-label text-xs tracking-widest uppercase flex items-center gap-3 diffusion-shadow">
+<span class="material-symbols-outlined font-light text-[18px]">check</span>
+<span x-text="toast.message"></span>
+</div>
+</div>
+<!-- Footer -->
+<footer class="bg-white border-t border-outline-variant/30 full-width py-16 relative z-50 mt-auto">
+<div class="max-w-container_max_width mx-auto px-gutter grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+<div>
+<span class="font-display-lg text-2xl text-on-surface block mb-4">Aloysius Clubs</span>
+<p class="font-meta-label text-meta-label uppercase tracking-widest text-on-surface-variant leading-relaxed">
+                    © 2024 St Aloysius School of Engineering.<br/>All rights reserved. [Registry Active]
+                </p>
+</div>
+<nav class="flex flex-col md:flex-row flex-wrap gap-x-8 gap-y-4 md:justify-end">
+<a class="font-meta-label text-meta-label uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">Academic Integrity</a>
+<a class="font-meta-label text-meta-label uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">Privacy Policy</a>
+<a class="font-meta-label text-meta-label uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">Technical Support</a>
+<a class="font-meta-label text-meta-label uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">University Home</a>
+</nav>
+</div>
+</footer>
+<script>
+        function clubsApp() {
+            return {
+                isAdmin: false,
+                clickCount: 0,
+                clickTimer: null,
+                showAddClubModal: false,
+                toast: { show: false, message: '' },
+                clicks: {},
+                clubs: [
+                    { id: 'ent', name: 'Entrepreneurs', category: 'Business', icon: 'lightbulb', description: 'Fostering innovation and business acumen through startup incubators and pitch competitions.' },
+                    { id: 'drm', name: 'Drama Society', category: 'Arts', icon: 'theater_comedy', description: 'The premier theatrical organization producing faculty-directed and student-run performances.' },
+                    { id: 'vis', name: 'VISORA', category: 'Media', icon: 'photo_camera', description: 'Visual arts, photography, and digital media collective documenting campus life and creative projects.' },
+                    { id: 'sdg', name: 'SDG Hub', category: 'Social', icon: 'public', description: 'Advocating for Sustainable Development Goals through community outreach and environmental initiatives.' },
+                    { id: 'vte', name: 'VT-ENG', category: 'Engineering', icon: 'precision_manufacturing', description: 'Competitive robotics and vehicle engineering team participating in national design challenges.' },
+                    { id: 'dcb', name: 'Decibel', category: 'Music', icon: 'graphic_eq', description: 'Audio engineering and sound design collective managing campus event acoustics and music production.' },
+                    { id: 'alg', name: 'Algorithm', category: 'Computer Science', icon: 'code', description: 'Competitive programming and software development club hosting regular hackathons.' },
+                    { id: 'aero', name: 'Aero Dynamics', category: 'Engineering', icon: 'flight_takeoff', description: 'Aerospace engineering enthusiasts designing and launching model rockets and UAVs.' }
+                ],
+                
+                initApp() {
+                    if (window.location.hash === '#admin') {
+                        this.enableAdminMode();
+                    }
+                    const storedClicks = localStorage.getItem('aloysius_club_clicks');
+                    if (storedClicks) {
+                        try {
+                            this.clicks = JSON.parse(storedClicks);
+                        } catch(e) { this.clicks = {}; }
+                    } else {
+                        this.clubs.forEach(c => this.clicks[c.id] = 0);
+                    }
+                },
+                
+                handleLogoClick() {
+                    this.clickCount++;
+                    if (this.clickCount === 1) {
+                        this.clickTimer = setTimeout(() => {
+                            this.clickCount = 0;
+                        }, 2500);
+                    }
+                    
+                    if (this.clickCount >= 5) {
+                        clearTimeout(this.clickTimer);
+                        this.clickCount = 0;
+                        this.enableAdminMode();
+                    }
+                },
+                
+                handleKeydown(e) {
+                    if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'a') {
+                        e.preventDefault();
+                        this.enableAdminMode();
+                    }
+                },
+                
+                enableAdminMode() {
+                    if (!this.isAdmin) {
+                        this.isAdmin = true;
+                        this.showToast('Admin Access Granted');
+                        window.location.hash = 'admin';
+                    }
+                },
+                
+                trackClick(clubId) {
+                    if (!this.clicks[clubId]) this.clicks[clubId] = 0;
+                    this.clicks[clubId]++;
+                    this.saveClicks();
+                    this.showToast('Visit Logged');
+                },
+                
+                saveClicks() {
+                    localStorage.setItem('aloysius_club_clicks', JSON.stringify(this.clicks));
+                },
+                
+                getTotalClicks() {
+                    return Object.values(this.clicks).reduce((a, b) => a + (b || 0), 0) || 0;
+                },
+                
+                getTopClub() {
+                    let top = null;
+                    let max = -1;
+                    for (const [id, count] of Object.entries(this.clicks)) {
+                        if (count > max) {
+                            max = count;
+                            top = id;
+                        }
+                    }
+                    if (!top || max === 0) return 'None';
+                    const club = this.clubs.find(c => c.id === top);
+                    return club ? club.name : 'None';
+                },
+                
+                showToast(msg) {
+                    this.toast.message = msg;
+                    this.toast.show = true;
+                    setTimeout(() => {
+                        this.toast.show = false;
+                    }, 3000);
+                }
+            }
+        }
+    </script>
+</body></html>
